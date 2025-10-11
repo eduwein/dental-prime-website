@@ -1,14 +1,19 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Benefits from "@/components/Benefits";
 import Treatments from "@/components/Treatments";
-import Gallery from "@/components/Gallery";
 import Team from "@/components/Team";
-import Testimonials from "@/components/Testimonials";
 import Location from "@/components/Location";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+
+// Dynamic imports for components with complex client-side logic
+const Gallery = dynamic(() => import("@/components/Gallery"), { ssr: false });
+const Testimonials = dynamic(() => import("@/components/Testimonials"), { ssr: false });
+const FloatingWhatsApp = dynamic(() => import("@/components/FloatingWhatsApp"), { ssr: false });
 
 export default function Home() {
   return (

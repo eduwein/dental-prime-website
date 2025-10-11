@@ -1,32 +1,101 @@
 "use client";
 
+import { useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { Instagram, Facebook, Plus } from "lucide-react";
 
 const FloatingWhatsApp = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   const handleWhatsAppClick = () => {
     window.open("https://wa.me/5511999999999?text=Olá! Vim do site e gostaria de saber mais sobre os tratamentos.", "_blank");
+    setIsOpen(false);
   };
 
+  const handleInstagramClick = () => {
+    window.open("https://instagram.com/dentalprime", "_blank");
+    setIsOpen(false);
+  };
+
+  const handleFacebookClick = () => {
+    window.open("https://facebook.com/dentalprime", "_blank");
+    setIsOpen(false);
+  };
+
+  const socialButtons = [
+    {
+      icon: WhatsAppIcon,
+      onClick: handleWhatsAppClick,
+      color: "bg-whatsapp",
+      label: "WhatsApp",
+      delay: "0ms"
+    },
+    {
+      icon: Instagram,
+      onClick: handleInstagramClick,
+      color: "bg-pink-500",
+      label: "Instagram",
+      delay: "50ms"
+    },
+    {
+      icon: Facebook,
+      onClick: handleFacebookClick,
+      color: "bg-blue-600",
+      label: "Facebook",
+      delay: "100ms"
+    }
+  ];
+
   return (
-    <button
-      onClick={handleWhatsAppClick}
-      className="fixed bottom-6 right-6 z-[9999] group"
-      aria-label="Falar no WhatsApp"
-    >
-      {/* Ring effect */}
-      <span className="absolute inset-0 rounded-full bg-whatsapp animate-pulse-ring"></span>
-      
-      {/* Main button */}
-      <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full bg-whatsapp shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110">
-        <WhatsAppIcon className="h-8 w-8 md:h-9 md:w-9 text-white relative z-10" />
+    <div className="fixed bottom-6 right-6 z-[9999]">
+      {/* Social Buttons - appear when open */}
+      <div className={`flex flex-col gap-3 mb-3 transition-all duration-300 ${
+        isOpen ? "opacity-100 scale-100" : "opacity-0 scale-75 pointer-events-none"
+      }`}>
+        {socialButtons.map((social) => (
+          <button
+            key={social.label}
+            onClick={social.onClick}
+            className={`group relative w-12 h-12 rounded-full ${social.color} shadow-md flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg`}
+            style={{ 
+              transitionDelay: isOpen ? social.delay : "0ms",
+            }}
+            aria-label={social.label}
+          >
+            <social.icon className="h-5 w-5 text-white" />
+            
+            {/* Tooltip */}
+            <div className="absolute right-full mr-3 bg-background/95 backdrop-blur-sm border border-border rounded-lg px-3 py-1.5 shadow-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+              <span className="text-xs font-medium text-foreground">{social.label}</span>
+            </div>
+          </button>
+        ))}
       </div>
 
-      {/* Tooltip on hover */}
-      <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-background border border-border rounded-lg px-4 py-2 shadow-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
-        <p className="text-sm font-semibold text-foreground">Fale conosco</p>
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full border-8 border-transparent border-l-background"></div>
-      </div>
-    </button>
+      {/* Main Toggle Button */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`relative w-16 h-16 md:w-18 md:h-18 rounded-full bg-background border-2 border-border shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-secondary ${
+          isOpen ? "" : "animate-pulse-scale"
+        }`}
+        aria-label="Toggle social menu"
+      >
+        {/* Icon */}
+        <Plus 
+          className={`h-7 w-7 text-foreground transition-transform duration-300 ${
+            isOpen ? "rotate-45" : "rotate-0"
+          }`} 
+        />
+      </button>
+
+      {/* Overlay for mobile - close on tap outside */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 -z-10"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+    </div>
   );
 };
 

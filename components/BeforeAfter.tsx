@@ -1,6 +1,5 @@
 "use client";  
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";const BeforeAfter = () => {
   const handleWhatsAppClick = () => {
     window.open("https://wa.me/5511999999999?text=Olá! Quero essa transformação! Gostaria de agendar uma avaliação.", "_blank");
