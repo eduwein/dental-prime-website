@@ -17,7 +17,13 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           {/* Coluna 1 - Sobre */}
           <div>
-            <h3 className="text-2xl font-bold mb-4">Dental Prime</h3>
+            <div className="mb-4">
+              <img 
+                src="/assets/dentalprime-branco.png" 
+                alt="Dental Prime Logo" 
+                className="h-32 w-auto object-contain rounded-xl"
+              />
+            </div>
             <p className="text-primary-foreground/80 text-sm">
               Transformando sorrisos com tecnologia, cuidado e excelência há mais de 15 anos.
             </p>

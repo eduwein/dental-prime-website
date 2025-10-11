@@ -90,7 +90,29 @@ export default {
         },
         "pulse-soft": {
           "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.9", transform: "scale(1.05)" },
+          "50%": { opacity: "0.98", transform: "scale(1.01)" },
+        },
+        "glow-soft": {
+          "0%, 100%": { boxShadow: "0 0 20px rgba(37, 211, 102, 0.3)" },
+          "50%": { boxShadow: "0 0 25px rgba(37, 211, 102, 0.4)" },
+        },
+        "pulse-scale": {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.05)" },
+        },
+        "pulse-ring": {
+          "0%": { 
+            transform: "scale(1)",
+            opacity: "1"
+          },
+          "50%": { 
+            transform: "scale(1.1)",
+            opacity: "0.5"
+          },
+          "100%": { 
+            transform: "scale(1.2)",
+            opacity: "0"
+          },
         },
         "shake": {
           "0%, 100%": { transform: "rotate(0deg)" },
@@ -108,7 +130,10 @@ export default {
         "fade-in": "fade-in 0.6s ease-out",
         "fade-in-up": "fade-in-up 0.8s ease-out",
         "scale-in": "scale-in 0.4s ease-out",
-        "pulse-soft": "pulse-soft 2s ease-in-out infinite",
+        "pulse-soft": "pulse-soft 4s ease-in-out infinite",
+        "glow-soft": "glow-soft 4s ease-in-out infinite",
+        "pulse-scale": "pulse-scale 2s ease-in-out infinite",
+        "pulse-ring": "pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite",
         "shake": "shake 0.5s ease-in-out",
         "slide-in-right": "slide-in-right 0.5s ease-out",
       },

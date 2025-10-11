@@ -7,16 +7,16 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 const Team = () => {
   const team = [
     {
-      name: "Dra. Mariana Silva",
-      specialty: "Ortodontia e Estética Dental",
-      image: "/assets/dentist-1.jpg",
-      description: "CRO 12345 - Especialista em transformações de sorrisos"
+      name: "Dr. Eduardo",
+      specialty: "Cirurgião-Dentista",
+      image: "/assets/dr eduardo.png",
+      description: "Especialista em Odontologia Estética e Reabilitação Oral"
     },
     {
-      name: "Dr. Roberto Santos",
-      specialty: "Implantodontia",
-      image: "/assets/dentist-2.jpg",
-      description: "CRO 54321 - Especialista em implantes e reabilitação oral"
+      name: "Dra. Vanessa",
+      specialty: "Cirurgiã-Dentista",
+      image: "/assets/Vanessa3.jpg",
+      description: "Especialista em Ortodontia e Harmonização Orofacial"
     }
   ];
 
@@ -47,7 +47,9 @@ const Team = () => {
                 <img 
                   src={member.image} 
                   alt={member.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ${
+                    member.name === "Dr. Eduardo" ? "object-top" : ""
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-background">

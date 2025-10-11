@@ -4,7 +4,6 @@ import Benefits from "@/components/Benefits";
 import Treatments from "@/components/Treatments";
 import Gallery from "@/components/Gallery";
 import Team from "@/components/Team";
-import BeforeAfter from "@/components/BeforeAfter";
 import Testimonials from "@/components/Testimonials";
 import Location from "@/components/Location";
 import FAQ from "@/components/FAQ";
@@ -20,7 +19,6 @@ export default function Home() {
       <Treatments />
       <Gallery />
       <Team />
-      <BeforeAfter />
       <Testimonials />
       <Location />
       <FAQ />
