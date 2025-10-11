@@ -25,25 +25,25 @@ const Team = () => {
   };
 
   return (
-    <section className="py-20 px-4 bg-gradient-section">
-      <div className="container mx-auto">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gradient-section overflow-hidden">
+      <div className="container mx-auto max-w-7xl w-full">
+        <div className="text-center mb-10 sm:mb-12 md:mb-16 animate-fade-in w-full">
+          <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 px-2 leading-tight">
             Nossa Equipe de Especialistas
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-[clamp(0.875rem,3.5vw,1.25rem)] text-muted-foreground max-w-2xl mx-auto px-4 leading-relaxed">
             Profissionais dedicados e apaixonados por criar sorrisos perfeitos
           </p>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8 max-w-5xl mx-auto mb-8 sm:mb-10 md:mb-12">
           {team.map((member, index) => (
             <Card 
               key={index}
-              className="group hover:shadow-strong transition-all duration-300 hover:-translate-y-2 animate-scale-in overflow-hidden"
+              className="group hover:shadow-strong transition-all duration-300 hover:-translate-y-2 animate-scale-in overflow-hidden w-full"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="relative h-80 overflow-hidden">
+              <div className="relative h-64 sm:h-72 md:h-80 overflow-hidden w-full">
                 <img 
                   src={member.image} 
                   alt={member.name}
@@ -52,13 +52,13 @@ const Team = () => {
                   }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-background">
-                  <h3 className="text-2xl font-bold mb-1">{member.name}</h3>
-                  <p className="text-background/90 font-medium">{member.specialty}</p>
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6 text-background w-full">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-1 leading-tight">{member.name}</h3>
+                  <p className="text-sm sm:text-base text-background/90 font-medium">{member.specialty}</p>
                 </div>
               </div>
-              <CardContent className="p-6">
-                <p className="text-muted-foreground text-center">
+              <CardContent className="p-4 sm:p-5 md:p-6 w-full">
+                <p className="text-sm sm:text-base text-muted-foreground text-center leading-relaxed">
                   {member.description}
                 </p>
               </CardContent>
@@ -66,17 +66,18 @@ const Team = () => {
           ))}
         </div>
         
-        <div className="text-center animate-fade-in">
-          <p className="text-lg text-foreground mb-4">
+        <div className="text-center animate-fade-in w-full px-2">
+          <p className="text-base sm:text-lg text-foreground mb-3 sm:mb-4 leading-relaxed">
             Agende uma consulta com nossos especialistas
           </p>
           <Button 
             variant="whatsapp" 
             size="lg"
             onClick={handleWhatsAppClick}
+            className="w-full sm:w-auto sm:min-w-[240px] h-12 md:h-14 text-sm sm:text-base"
           >
-            <WhatsAppIcon className="h-5 w-5" />
-            Agendar pelo WhatsApp
+            <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+            <span className="truncate">Agendar pelo WhatsApp</span>
           </Button>
         </div>
       </div>

@@ -14,39 +14,39 @@ const Location = () => {
   };
 
   return (
-    <section id="localizacao" className="py-20 px-4 bg-background">
-      <div className="container mx-auto">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+    <section id="localizacao" className="py-12 sm:py-16 md:py-20 px-4 bg-background w-full overflow-hidden">
+      <div className="container mx-auto w-full">
+        <div className="text-center mb-8 sm:mb-12 md:mb-16 animate-fade-in w-full">
+          <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 leading-tight">
             Onde Estamos
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto px-2">
             Visite-nos e conheça nossa estrutura moderna e acolhedora
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 w-full">
           {/* Coluna Esquerda - Informações de Contato */}
-          <div className="space-y-4 animate-slide-in-right">
-            <div className="bg-primary rounded-2xl p-8 text-primary-foreground">
-              <h3 className="text-2xl font-bold mb-6">
+          <div className="space-y-3 sm:space-y-4 animate-slide-in-right w-full">
+            <div className="bg-primary rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 text-primary-foreground w-full">
+              <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 leading-tight">
                 Estamos Prontos para Atender Você!
               </h3>
               
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-4 md:space-y-6 w-full">
                 {/* Endereço */}
-                <Card className="bg-background/10 border-none">
-                  <CardContent className="p-4 flex items-start gap-4">
-                    <MapPin className="h-6 w-6 text-secondary flex-shrink-0 mt-1" />
-                    <div>
-                      <p className="font-semibold text-primary-foreground mb-1">Endereço</p>
-                      <p className="text-primary-foreground/90 text-sm">
+                <Card className="bg-background/10 border-none w-full">
+                  <CardContent className="p-3 sm:p-4 flex items-start gap-3 sm:gap-4">
+                    <MapPin className="h-5 w-5 sm:h-6 sm:w-6 text-secondary flex-shrink-0 mt-1" />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Endereço</p>
+                      <p className="text-primary-foreground/90 text-xs sm:text-sm leading-relaxed">
                         Av. Paulista, 1000 - Bela Vista<br />
                         São Paulo, SP - 01310-100
                       </p>
                       <button 
                         onClick={handleMapsClick}
-                        className="text-secondary hover:text-accent transition-colors text-sm font-medium mt-2 underline"
+                        className="text-secondary hover:text-accent transition-colors text-xs sm:text-sm font-medium mt-2 underline"
                       >
                         Ver no Google Maps
                       </button>
@@ -55,12 +55,12 @@ const Location = () => {
                 </Card>
                 
                 {/* Horário */}
-                <Card className="bg-background/10 border-none">
-                  <CardContent className="p-4 flex items-start gap-4">
-                    <Clock className="h-6 w-6 text-secondary flex-shrink-0 mt-1" />
-                    <div>
-                      <p className="font-semibold text-primary-foreground mb-1">Horário</p>
-                      <div className="text-primary-foreground/90 text-sm space-y-1">
+                <Card className="bg-background/10 border-none w-full">
+                  <CardContent className="p-3 sm:p-4 flex items-start gap-3 sm:gap-4">
+                    <Clock className="h-5 w-5 sm:h-6 sm:w-6 text-secondary flex-shrink-0 mt-1" />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Horário</p>
+                      <div className="text-primary-foreground/90 text-xs sm:text-sm space-y-1">
                         <p>Seg - Sex: 8h às 18h</p>
                         <p>Sábado: 8h às 12h</p>
                         <p>Domingo: Fechado</p>
@@ -70,22 +70,22 @@ const Location = () => {
                 </Card>
                 
                 {/* WhatsApp - DESTAQUE */}
-                <Card className="bg-whatsapp border-none">
-                  <CardContent className="p-4 flex items-start gap-4">
-                    <WhatsAppIcon className="h-6 w-6 text-whatsapp-foreground flex-shrink-0 mt-1" />
-                    <div className="flex-1">
-                      <p className="font-semibold text-whatsapp-foreground mb-1">WhatsApp</p>
-                      <p className="text-whatsapp-foreground text-lg font-bold mb-1">
+                <Card className="bg-whatsapp border-none w-full">
+                  <CardContent className="p-3 sm:p-4 flex items-start gap-3 sm:gap-4">
+                    <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6 text-whatsapp-foreground flex-shrink-0 mt-1" />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-whatsapp-foreground mb-1 text-sm sm:text-base">WhatsApp</p>
+                      <p className="text-whatsapp-foreground text-base sm:text-lg font-bold mb-1">
                         (11) 99999-9999
                       </p>
-                      <p className="text-whatsapp-foreground/90 text-sm mb-3">
+                      <p className="text-whatsapp-foreground/90 text-xs sm:text-sm mb-2 sm:mb-3">
                         Resposta rápida e agendamento fácil!
                       </p>
                       <Button 
                         variant="outline"
                         size="sm"
                         onClick={handleWhatsAppClick}
-                        className="bg-background/20 border-whatsapp-foreground text-whatsapp-foreground hover:bg-background/30"
+                        className="bg-background/20 border-whatsapp-foreground text-whatsapp-foreground hover:bg-background/30 w-full sm:w-auto min-w-[160px] h-9 sm:h-auto text-xs sm:text-sm"
                       >
                         Iniciar Conversa
                       </Button>
@@ -94,14 +94,14 @@ const Location = () => {
                 </Card>
                 
                 {/* Telefone */}
-                <Card className="bg-background/10 border-none">
-                  <CardContent className="p-4 flex items-start gap-4">
-                    <Phone className="h-6 w-6 text-secondary flex-shrink-0 mt-1" />
-                    <div>
-                      <p className="font-semibold text-primary-foreground mb-1">Telefone</p>
+                <Card className="bg-background/10 border-none w-full">
+                  <CardContent className="p-3 sm:p-4 flex items-start gap-3 sm:gap-4">
+                    <Phone className="h-5 w-5 sm:h-6 sm:w-6 text-secondary flex-shrink-0 mt-1" />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Telefone</p>
                       <a 
                         href="tel:1133334444"
-                        className="text-primary-foreground/90 hover:text-secondary transition-colors text-sm"
+                        className="text-primary-foreground/90 hover:text-secondary transition-colors text-xs sm:text-sm"
                       >
                         (11) 3333-4444
                       </a>
@@ -110,14 +110,14 @@ const Location = () => {
                 </Card>
                 
                 {/* Email */}
-                <Card className="bg-background/10 border-none">
-                  <CardContent className="p-4 flex items-start gap-4">
-                    <Mail className="h-6 w-6 text-secondary flex-shrink-0 mt-1" />
-                    <div>
-                      <p className="font-semibold text-primary-foreground mb-1">Email</p>
+                <Card className="bg-background/10 border-none w-full">
+                  <CardContent className="p-3 sm:p-4 flex items-start gap-3 sm:gap-4">
+                    <Mail className="h-5 w-5 sm:h-6 sm:w-6 text-secondary flex-shrink-0 mt-1" />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Email</p>
                       <a 
                         href="mailto:contato@dentalprime.com.br"
-                        className="text-primary-foreground/90 hover:text-secondary transition-colors text-sm break-all"
+                        className="text-primary-foreground/90 hover:text-secondary transition-colors text-xs sm:text-sm break-all"
                       >
                         contato@dentalprime.com.br
                       </a>
@@ -129,8 +129,8 @@ const Location = () => {
           </div>
           
           {/* Coluna Direita - Google Maps */}
-          <div className="h-[600px] lg:h-full min-h-[400px] animate-fade-in">
-            <div className="w-full h-full rounded-2xl overflow-hidden shadow-strong">
+          <div className="h-[400px] sm:h-[500px] md:h-[600px] lg:h-full min-h-[400px] animate-fade-in w-full">
+            <div className="w-full h-full rounded-xl sm:rounded-2xl overflow-hidden shadow-strong">
               <iframe 
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975833960455!2d-46.656619!3d-23.561684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1234567890"
                 width="100%" 

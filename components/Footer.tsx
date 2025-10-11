@@ -12,31 +12,31 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-primary text-primary-foreground pt-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
+    <footer className="bg-primary text-primary-foreground pt-10 sm:pt-12 md:pt-16 pb-6 sm:pb-8 w-full overflow-hidden">
+      <div className="container mx-auto px-4 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10 md:mb-12 w-full">
           {/* Coluna 1 - Sobre */}
-          <div>
-            <div className="mb-4">
+          <div className="w-full">
+            <div className="mb-3 sm:mb-4">
               <img 
                 src="/assets/dentalprime-branco.png" 
                 alt="Dental Prime Logo" 
-                className="h-32 w-auto object-contain rounded-xl"
+                className="h-24 sm:h-28 md:h-32 w-auto object-contain rounded-xl"
               />
             </div>
-            <p className="text-primary-foreground/80 text-sm">
+            <p className="text-primary-foreground/80 text-xs sm:text-sm leading-relaxed">
               Transformando sorrisos com tecnologia, cuidado e excelência há mais de 15 anos.
             </p>
           </div>
           
           {/* Coluna 2 - Links Rápidos */}
-          <div>
-            <h4 className="font-bold mb-4">Links Rápidos</h4>
-            <ul className="space-y-2 text-sm">
+          <div className="w-full">
+            <h4 className="font-bold mb-3 sm:mb-4 text-sm sm:text-base">Links Rápidos</h4>
+            <ul className="space-y-2 text-xs sm:text-sm">
               <li>
                 <button 
                   onClick={() => scrollToSection("tratamentos")}
-                  className="text-primary-foreground/80 hover:text-secondary transition-colors"
+                  className="text-primary-foreground/80 hover:text-secondary transition-colors text-left"
                 >
                   Tratamentos
                 </button>
@@ -44,7 +44,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection("localizacao")}
-                  className="text-primary-foreground/80 hover:text-secondary transition-colors"
+                  className="text-primary-foreground/80 hover:text-secondary transition-colors text-left"
                 >
                   Localização
                 </button>
@@ -52,7 +52,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={handleWhatsAppClick}
-                  className="text-primary-foreground/80 hover:text-secondary transition-colors"
+                  className="text-primary-foreground/80 hover:text-secondary transition-colors text-left"
                 >
                   Agendar Consulta
                 </button>
@@ -61,20 +61,20 @@ const Footer = () => {
           </div>
           
           {/* Coluna 3 - Contato */}
-          <div>
-            <h4 className="font-bold mb-4">Contato</h4>
-            <ul className="space-y-3 text-sm">
+          <div className="w-full">
+            <h4 className="font-bold mb-3 sm:mb-4 text-sm sm:text-base">Contato</h4>
+            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
               <li className="flex items-start gap-2">
-                <WhatsAppIcon className="h-5 w-5 text-whatsapp flex-shrink-0" />
+                <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 text-whatsapp flex-shrink-0 mt-0.5" />
                 <button 
                   onClick={handleWhatsAppClick}
-                  className="text-primary-foreground/80 hover:text-whatsapp transition-colors font-semibold"
+                  className="text-primary-foreground/80 hover:text-whatsapp transition-colors font-semibold text-left"
                 >
                   (11) 99999-9999
                 </button>
               </li>
               <li className="flex items-start gap-2">
-                <Phone className="h-5 w-5 text-secondary flex-shrink-0" />
+                <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0 mt-0.5" />
                 <a 
                   href="tel:1133334444"
                   className="text-primary-foreground/80 hover:text-secondary transition-colors"
@@ -83,7 +83,7 @@ const Footer = () => {
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <Mail className="h-5 w-5 text-secondary flex-shrink-0" />
+                <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0 mt-0.5" />
                 <a 
                   href="mailto:contato@dentalprime.com.br"
                   className="text-primary-foreground/80 hover:text-secondary transition-colors break-all"
@@ -92,8 +92,8 @@ const Footer = () => {
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="h-5 w-5 text-secondary flex-shrink-0" />
-                <span className="text-primary-foreground/80">
+                <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0 mt-0.5" />
+                <span className="text-primary-foreground/80 leading-relaxed">
                   Av. Paulista, 1000<br />
                   São Paulo, SP
                 </span>
@@ -102,18 +102,18 @@ const Footer = () => {
           </div>
           
           {/* Coluna 4 - WhatsApp Destaque */}
-          <div className="bg-whatsapp/10 rounded-xl p-6">
-            <h4 className="font-bold mb-2 text-whatsapp flex items-center gap-2">
-              <WhatsAppIcon className="h-5 w-5" />
+          <div className="bg-whatsapp/10 rounded-lg sm:rounded-xl p-4 sm:p-5 md:p-6 w-full">
+            <h4 className="font-bold mb-2 text-whatsapp flex items-center gap-2 text-sm sm:text-base">
+              <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
               Atendimento Rápido
             </h4>
-            <p className="text-primary-foreground/80 text-sm mb-4">
+            <p className="text-primary-foreground/80 text-xs sm:text-sm mb-3 sm:mb-4">
               pelo WhatsApp
             </p>
-            <p className="text-xl font-bold mb-4">(11) 99999-9999</p>
+            <p className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">(11) 99999-9999</p>
             <button 
               onClick={handleWhatsAppClick}
-              className="text-whatsapp hover:text-whatsapp/80 transition-colors text-sm font-semibold underline"
+              className="text-whatsapp hover:text-whatsapp/80 transition-colors text-xs sm:text-sm font-semibold underline"
             >
               Clique para conversar →
             </button>
@@ -121,7 +121,7 @@ const Footer = () => {
         </div>
         
         {/* Redes Sociais */}
-        <div className="flex justify-center gap-6 mb-8 pb-8 border-b border-primary-foreground/10">
+        <div className="flex justify-center gap-4 sm:gap-6 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-primary-foreground/10 w-full">
           <a 
             href="https://instagram.com" 
             target="_blank" 
@@ -129,7 +129,7 @@ const Footer = () => {
             className="hover:text-secondary transition-colors"
             aria-label="Instagram"
           >
-            <Instagram className="h-6 w-6" />
+            <Instagram className="h-5 w-5 sm:h-6 sm:w-6" />
           </a>
           <a 
             href="https://facebook.com" 
@@ -138,14 +138,14 @@ const Footer = () => {
             className="hover:text-secondary transition-colors"
             aria-label="Facebook"
           >
-            <Facebook className="h-6 w-6" />
+            <Facebook className="h-5 w-5 sm:h-6 sm:w-6" />
           </a>
         </div>
         
         {/* Copyright */}
-        <div className="text-center text-primary-foreground/60 text-sm">
+        <div className="text-center text-primary-foreground/60 text-xs sm:text-sm w-full">
           <p>© {new Date().getFullYear()} Dental Prime. Todos os direitos reservados.</p>
-          <p className="mt-2">CRO/SP 12345 - CNPJ: 00.000.000/0001-00</p>
+          <p className="mt-1 sm:mt-2">CRO/SP 12345 - CNPJ: 00.000.000/0001-00</p>
         </div>
       </div>
     </footer>

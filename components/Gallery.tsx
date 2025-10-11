@@ -61,28 +61,33 @@ const Gallery = () => {
 
   return (
     <>
-      <section id="sobre" className="relative h-[60vh] md:h-[70vh] overflow-hidden">
-        {/* Parallax Image - fixed background with parallax effect */}
-        <div className="fixed inset-0 w-full h-full -z-10">
+      <section id="sobre" className="relative h-[60vh] md:h-[70vh] overflow-hidden w-full">
+        {/* Parallax Image - absolute positioning with center crop */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
           <Image
             src="/assets/Vivian - Clínica-25.jpg"
             alt="Consultório Dental Prime"
             fill
-            className="object-cover"
+            sizes="100vw"
+            className="object-cover object-center"
+            style={{ 
+              objectPosition: 'center center',
+              maxWidth: '100%'
+            }}
             priority
           />
         </div>
         
         {/* Overlay for better text contrast */}
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/40 w-full h-full" />
         
         {/* Content overlay */}
-        <div className="relative z-10 h-full flex flex-col items-center justify-center gap-6">
-          <div className="text-center text-white">
-            <h2 className="text-4xl md:text-6xl font-bold drop-shadow-2xl mb-4">
+        <div className="relative z-10 h-full flex flex-col items-center justify-center gap-6 px-4 w-full max-w-full">
+          <div className="text-center text-white max-w-3xl w-full">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold drop-shadow-2xl mb-4">
               Nosso Consultório
             </h2>
-            <p className="text-lg md:text-xl text-white/90 drop-shadow-lg mb-6">
+            <p className="text-base sm:text-lg md:text-xl text-white/90 drop-shadow-lg mb-6">
               Ambiente moderno e acolhedor pensado para você
             </p>
           </div>
