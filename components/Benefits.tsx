@@ -128,7 +128,7 @@ const Benefits = () => {
               className="transition-all duration-300 hover:shadow-md w-full sm:w-auto sm:min-w-[240px] h-12 md:h-14 text-sm sm:text-base"
             >
               <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
-              <span className="truncate">Agendar Avaliação Gratuita</span>
+              <span className="truncate">Agendar Avaliação</span>
             </Button>
           </div>
         </div>

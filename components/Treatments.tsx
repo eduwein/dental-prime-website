@@ -265,7 +265,7 @@ const Treatments = () => {
                     className="w-full h-10 sm:h-11 md:h-12 text-sm sm:text-base font-semibold shadow-md hover:shadow-lg transition-all"
                     onClick={() => handleWhatsAppClick(treatment.title)}
                   >
-                    <span className="truncate">Agendar Avaliação Gratuita</span>
+                    <span className="truncate">Agendar Avaliação</span>
                   </Button>
                 </CardFooter>
               </Card>

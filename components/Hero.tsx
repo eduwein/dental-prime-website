@@ -48,7 +48,7 @@ const Hero = () => {
             
             {/* Subtitle */}
             <p className="w-full text-[clamp(1rem,4vw,1.5rem)] text-white/95 max-w-xl mx-auto md:mx-0">
-              Agende sua avaliação gratuita pelo WhatsApp
+              Agende sua avaliação pelo WhatsApp
             </p>
             
             {/* CTA Buttons */}
