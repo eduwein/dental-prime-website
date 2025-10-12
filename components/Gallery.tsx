@@ -62,18 +62,14 @@ const Gallery = () => {
   return (
     <>
       <section id="sobre" className="relative h-[60vh] md:h-[70vh] overflow-hidden w-full">
-        {/* Parallax Image - absolute positioning with center crop */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden">
+        {/* Fixed Background Image with Parallax Effect */}
+        <div className="fixed inset-0 w-full h-full -z-10">
           <Image
             src="/assets/Vivian - Clínica-25.jpg"
             alt="Consultório Dental Prime"
             fill
             sizes="100vw"
             className="object-cover object-center"
-            style={{ 
-              objectPosition: 'center center',
-              maxWidth: '100%'
-            }}
             priority
           />
         </div>

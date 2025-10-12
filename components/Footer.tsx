@@ -146,6 +146,16 @@ const Footer = () => {
         <div className="text-center text-primary-foreground/60 text-xs sm:text-sm w-full">
           <p>© {new Date().getFullYear()} Dental Prime. Todos os direitos reservados.</p>
           <p className="mt-1 sm:mt-2">CRO/SP 12345 - CNPJ: 00.000.000/0001-00</p>
+          <p className="mt-3 sm:mt-4">
+            <a 
+              href="https://stormcore.com.br" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-primary-foreground/70 hover:text-secondary transition-colors font-medium inline-flex items-center gap-1"
+            >
+              designed by <span className="font-bold text-secondary">stormcore</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>

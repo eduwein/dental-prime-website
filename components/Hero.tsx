@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Award } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -15,24 +17,33 @@ const Hero = () => {
 
   return (
     <section id="inicio" className="relative min-h-[100dvh] w-full flex items-center overflow-hidden pt-16 md:pt-20">
-      {/* Background image overlay */}
+      {/* Background - solid color on mobile, image on desktop */}
       <div 
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(/assets/hero-dental.jpg)` }}
+        className="absolute inset-0 w-full h-full bg-[#316a8b] md:bg-cover md:bg-center md:bg-no-repeat"
+        style={{ backgroundImage: 'url(/assets/hero-dental.jpg)' }}
       />
-      
-      {/* Overlay escuro para melhor legibilidade no mobile */}
-      <div className="absolute inset-0 w-full h-full bg-black/40 md:bg-black/30" />
       
       {/* Content */}
       <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center w-full">
           {/* Left Column - Content */}
           <div className="w-full space-y-4 sm:space-y-6 md:space-y-8 animate-fade-in-up text-center md:text-left">
+            {/* Logo/Favicon */}
+            <div className="flex justify-center md:justify-start mb-4">
+              <Image
+                src="/assets/favicon.png"
+                alt="Dental Prime Logo"
+                width={120}
+                height={120}
+                className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 object-contain"
+                priority
+              />
+            </div>
+            
             {/* Main title */}
             <h1 className="w-full text-[clamp(2rem,8vw,4rem)] font-bold text-white leading-[1.1]">
-              <span className="block">Seu Sorriso Perfeito</span>
-              <span className="block">Começa Aqui</span>
+              <span className="block whitespace-nowrap">Seu Sorriso Perfeito</span>
+              <span className="block whitespace-nowrap">Começa Aqui</span>
             </h1>
             
             {/* Subtitle */}
@@ -41,7 +52,7 @@ const Hero = () => {
             </p>
             
             {/* CTA Buttons */}
-            <div className="w-full flex flex-col gap-3 md:gap-4 pt-2 md:pt-4">
+            <div className="w-full flex flex-col md:flex-row gap-3 md:gap-4 pt-2 md:pt-4">
               {/* Ring effect wrapper */}
               <div className="relative w-full md:w-fit">
                 <span className="absolute inset-0 rounded-lg bg-whatsapp animate-pulse-ring md:inset-[-4px]"></span>
