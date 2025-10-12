@@ -12,28 +12,28 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 const FAQ = () => {
   const faqs = [
     {
-      question: "Quanto custa uma consulta na Dental Prime?",
-      answer: "A primeira consulta de avaliação é totalmente gratuita! Durante essa visita, nossos especialistas farão uma análise completa e apresentarão o melhor plano de tratamento para você, com valores transparentes e formas de pagamento flexíveis."
+      question: "Como escolher uma boa clínica odontológica?",
+      answer: "Uma boa clínica odontológica deve ter dentistas especializados, tecnologia moderna, ambiente higienizado e atendimento personalizado. A Dental Prime reúne todos esses requisitos, oferecendo tratamentos completos com dentistas experientes e tecnologia digital de ponta."
     },
     {
-      question: "Vocês aceitam convênio odontológico?",
-      answer: "Sim! Trabalhamos com os principais convênios odontológicos do mercado. Entre em contato pelo WhatsApp para verificar se aceitamos o seu plano específico."
+      question: "Qual a diferença entre um dentista geral e um especialista?",
+      answer: "O dentista geral cuida da saúde bucal de forma ampla, enquanto especialistas focam em áreas específicas como ortodontia, implantes ou estética. Nossa clínica odontológica conta com dentistas especialistas em todas as áreas para um atendimento completo."
     },
     {
-      question: "Quanto tempo leva um tratamento completo?",
-      answer: "O tempo varia de acordo com o tipo de tratamento. Clareamentos podem ser feitos em 1-3 sessões, enquanto tratamentos ortodônticos podem levar de 6 meses a 2 anos. Na primeira consulta, apresentamos um cronograma detalhado."
+      question: "Com que frequência devo visitar o dentista?",
+      answer: "Recomendamos visitar o dentista a cada 6 meses para check-ups preventivos e limpeza. Em nossa clínica odontológica, oferecemos a primeira consulta gratuita para avaliar sua saúde bucal e criar um plano de cuidados personalizado."
     },
     {
-      question: "Os tratamentos são dolorosos?",
-      answer: "Utilizamos as técnicas mais modernas e minimamente invasivas, além de anestesia quando necessário. Nosso objetivo é proporcionar o máximo conforto durante todos os procedimentos."
+      question: "A clínica odontológica Dental Prime aceita convênio?",
+      answer: "Sim! Nossa clínica odontológica trabalha com os principais convênios do mercado. Entre em contato pelo WhatsApp para verificar se aceitamos seu plano e agende uma consulta com nosso dentista."
     },
     {
-      question: "Posso parcelar o tratamento?",
-      answer: "Sim! Oferecemos diversas opções de parcelamento e formas de pagamento para facilitar o acesso aos nossos tratamentos. Consulte-nos para conhecer as condições especiais."
+      question: "Os tratamentos com o dentista são dolorosos?",
+      answer: "Na nossa clínica odontológica, utilizamos as técnicas mais modernas e minimamente invasivas. Nossos dentistas são treinados para proporcionar o máximo conforto, com anestesia quando necessário, tornando os procedimentos praticamente indolores."
     },
     {
-      question: "Como faço para agendar minha primeira consulta?",
-      answer: "É muito simples! Clique no botão de WhatsApp em qualquer parte do site ou ligue para nosso telefone. Nossa equipe responderá rapidamente e agendará o melhor horário para você."
+      question: "Como agendar uma consulta com o dentista?",
+      answer: "Agendar na nossa clínica odontológica é muito simples! Clique no botão de WhatsApp ou ligue para nosso telefone. Nossa equipe agendará sua consulta com o dentista especialista mais adequado para suas necessidades."
     }
   ];
 

@@ -20,9 +20,27 @@ const Location = () => {
           <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 leading-tight">
             Onde Estamos
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto px-2">
-            Visite-nos e conheça nossa estrutura moderna e acolhedora
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-2 mb-4">
+            Localização privilegiada no <span className="font-bold text-primary">centro da cidade</span> para sua comodidade
           </p>
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 max-w-2xl mx-auto">
+            <div className="flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full">
+              <MapPin className="h-5 w-5 text-secondary" />
+              <span className="text-sm sm:text-base font-semibold text-primary">Centro da Cidade</span>
+            </div>
+            <div className="flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full">
+              <svg className="h-5 w-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span className="text-sm sm:text-base font-semibold text-primary">Fácil Acesso</span>
+            </div>
+            <div className="flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full">
+              <svg className="h-5 w-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+              </svg>
+              <span className="text-sm sm:text-base font-semibold text-primary">Estacionamento</span>
+            </div>
+          </div>
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 w-full">
@@ -40,13 +58,18 @@ const Location = () => {
                     <MapPin className="h-5 w-5 sm:h-6 sm:w-6 text-secondary flex-shrink-0 mt-1" />
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Endereço</p>
-                      <p className="text-primary-foreground/90 text-xs sm:text-sm leading-relaxed">
+                      <p className="text-primary-foreground/90 text-xs sm:text-sm leading-relaxed mb-2">
                         Av. Paulista, 1000 - Bela Vista<br />
                         São Paulo, SP - 01310-100
                       </p>
+                      <div className="bg-secondary/20 rounded-lg p-2 mb-2">
+                        <p className="text-xs sm:text-sm font-semibold text-secondary-foreground">
+                          🎯 Localização Central • Fácil Acesso por Metrô e Ônibus
+                        </p>
+                      </div>
                       <button 
                         onClick={handleMapsClick}
-                        className="text-secondary hover:text-accent transition-colors text-xs sm:text-sm font-medium mt-2 underline"
+                        className="text-secondary hover:text-accent transition-colors text-xs sm:text-sm font-medium underline"
                       >
                         Ver no Google Maps
                       </button>

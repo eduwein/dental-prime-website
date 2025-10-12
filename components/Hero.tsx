@@ -29,7 +29,7 @@ const Hero = () => {
           {/* Left Column - Content */}
           <div className="w-full space-y-4 sm:space-y-6 md:space-y-8 animate-fade-in-up text-center md:text-left">
             {/* Logo/Favicon */}
-            <div className="flex justify-center md:justify-start mb-4">
+            <div className="flex justify-center md:justify-start mb-4 lg:hidden">
               <Image
                 src="/assets/favicon.png"
                 alt="Dental Prime Logo"

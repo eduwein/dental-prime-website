@@ -9,21 +9,21 @@ const Benefits = () => {
   const benefits = [
     {
       icon: Sparkles,
-      title: "Tecnologia de Ponta",
-      description: "Equipamentos modernos e técnicas inovadoras para resultados excepcionais",
+      title: "Tecnologia Digital",
+      description: "Utilizamos tecnologia digital avançada para maior qualidade e precisão em todos os tratamentos",
       stats: "100% Digital"
     },
     {
       icon: Users,
-      title: "Equipe Especializada",
-      description: "Profissionais altamente qualificados e experientes ao seu dispor",
-      stats: "+15 Anos"
+      title: "Diversas Especialidades",
+      description: "Atendimento completo num único lugar com profissionais especializados em todas as áreas",
+      stats: "+10 Especialidades"
     },
     {
       icon: Heart,
-      title: "Atendimento Humanizado",
-      description: "Cuidado personalizado e atenção especial para cada paciente",
-      stats: "100% Personalizado"
+      title: "Atendimento Personalizado",
+      description: "Atendimento exclusivo particular e personalizado para cada paciente",
+      stats: "100% Particular"
     },
     {
       icon: Star,
@@ -58,8 +58,8 @@ const Benefits = () => {
             Por Que Escolher a<br />
             <span className="text-secondary">Dental Prime?</span>
           </h2>
-          <p className="text-[clamp(0.875rem,3.5vw,1.125rem)] text-muted-foreground max-w-2xl mx-auto px-4 leading-relaxed">
-            Oferecemos mais do que tratamentos dentários, proporcionamos experiências transformadoras
+          <p className="text-[clamp(0.875rem,3.5vw,1.125rem)] text-muted-foreground max-w-3xl mx-auto px-4 leading-relaxed">
+            Atendimento completo, tecnologia digital e cuidado personalizado em um único lugar
           </p>
         </div>
         
