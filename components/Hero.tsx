@@ -17,11 +17,20 @@ const Hero = () => {
 
   return (
     <section id="inicio" className="relative min-h-[100dvh] w-full flex items-center overflow-hidden pt-16 md:pt-20">
-      {/* Background - solid color on mobile, image on desktop */}
-      <div 
-        className="absolute inset-0 w-full h-full bg-[#316a8b] md:bg-cover md:bg-center md:bg-no-repeat"
-        style={{ backgroundImage: 'url(/assets/hero-dental.jpg)' }}
-      />
+      {/* Fixed Background Image with Parallax Effect */}
+      <div className="fixed inset-0 w-full h-full -z-10">
+        <Image
+          src="/assets/Vivian - Clínica-25.jpg"
+          alt="Dental Prime - Consultório"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+          priority
+        />
+      </div>
+      
+      {/* Overlay for better text contrast */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/70 w-full h-full" />
       
       {/* Content */}
       <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20">
@@ -38,6 +47,25 @@ const Hero = () => {
                 className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 object-contain"
                 priority
               />
+            </div>
+            
+            {/* Quick credibility badges */}
+            <div className="hidden md:flex flex-wrap justify-center md:justify-start gap-2 sm:gap-3 mb-4 sm:mb-6 max-w-2xl mx-auto md:mx-0">
+              {[
+                { icon: Award, text: "+15 Anos Experiência" },
+                { icon: WhatsAppIcon, text: "Suporte 24/7" }
+              ].map((item, index) => (
+                <div 
+                  key={index} 
+                  className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/90 backdrop-blur-sm border border-white/30 shadow-md hover:shadow-lg hover:bg-white/95 transition-all duration-300 animate-scale-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <item.icon className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0" />
+                  <span className="text-xs sm:text-sm font-semibold text-primary whitespace-nowrap">
+                    {item.text}
+                  </span>
+                </div>
+              ))}
             </div>
             
             {/* Main title */}
@@ -76,27 +104,6 @@ const Hero = () => {
                 <span className="truncate">Conheça Nossos Tratamentos</span>
               </Button>
             </div>
-            
-            {/* Quick credibility cards */}
-            <div className="w-full grid grid-cols-2 gap-2 sm:gap-3 md:gap-4 pt-4 sm:pt-6 md:pt-8 max-w-2xl mx-auto md:mx-0">
-              {[
-                { icon: Award, text: "+15 Anos Experiência" },
-                { icon: WhatsAppIcon, text: "Suporte 24/7" }
-              ].map((item, index) => (
-                <div 
-                  key={index} 
-                  className="group w-full flex flex-col items-center justify-center gap-2 md:gap-3 p-3 sm:p-4 md:p-6 rounded-lg sm:rounded-xl bg-white/95 backdrop-blur-md border-2 border-white/20 shadow-strong hover:shadow-whatsapp hover:scale-105 hover:border-secondary/50 transition-all duration-300 animate-scale-in min-h-[100px] sm:min-h-[120px]"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-secondary/10 group-hover:bg-secondary/20 transition-colors duration-300 flex-shrink-0">
-                    <item.icon className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 text-secondary group-hover:scale-110 transition-transform duration-300" />
-                  </div>
-                  <span className="text-[clamp(0.7rem,2.5vw,0.875rem)] font-bold text-primary group-hover:text-secondary transition-colors duration-300 text-center leading-tight w-full px-1">
-                    {item.text}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right Column - Empty space for future content */}
@@ -107,7 +114,7 @@ const Hero = () => {
       </div>
       
       {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 w-full h-20 sm:h-24 md:h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 w-full h-20 sm:h-24 md:h-32 bg-gradient-to-t from-gray-50 to-transparent pointer-events-none" />
     </section>
   );
 };

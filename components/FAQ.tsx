@@ -42,7 +42,7 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-12 sm:py-16 md:py-20 px-4 bg-background w-full overflow-hidden">
+    <section className="py-12 sm:py-16 md:py-20 px-4 bg-gray-50 w-full overflow-hidden">
       <div className="container mx-auto max-w-4xl w-full">
         <div className="text-center mb-8 sm:mb-12 md:mb-16 animate-fade-in w-full">
           <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 leading-tight">

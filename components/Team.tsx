@@ -25,7 +25,7 @@ const Team = () => {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gradient-section overflow-hidden">
+    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden">
       <div className="container mx-auto max-w-7xl w-full">
         <div className="text-center mb-10 sm:mb-12 md:mb-16 animate-fade-in w-full">
           <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 px-2 leading-tight">

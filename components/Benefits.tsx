@@ -45,7 +45,7 @@ const Benefits = () => {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-background overflow-hidden">
+    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden">
       <div className="container max-w-7xl mx-auto w-full">
         <div className="text-center mb-10 sm:mb-12 md:mb-16 w-full">
           <div className="inline-block mb-3 sm:mb-4">

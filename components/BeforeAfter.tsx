@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";const BeforeAfter =
   };
 
   return (
-    <section className="py-20 px-4 bg-background">
+    <section className="py-20 px-4 bg-gray-50">
       <div className="container mx-auto">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">

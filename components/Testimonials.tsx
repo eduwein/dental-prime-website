@@ -61,7 +61,7 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-background overflow-hidden">
+    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden">
       <div className="container mx-auto max-w-7xl w-full">
         {/* Header */}
         <div className="text-center mb-8 sm:mb-10 md:mb-12 w-full">

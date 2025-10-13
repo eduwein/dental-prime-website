@@ -191,7 +191,7 @@ const Treatments = () => {
   };
 
   return (
-    <section id="tratamentos" className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-white overflow-hidden">
+    <section id="tratamentos" className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-gray-50 overflow-hidden">
       <div className="container mx-auto max-w-7xl w-full">
         {/* Header */}
         <div className="text-center mb-12 sm:mb-16 md:mb-20 animate-fade-in w-full">

@@ -51,7 +51,7 @@ const Navbar = () => {
       >
         <div className={`container mx-auto px-4 transition-all duration-500 ${
           isScrolled 
-            ? "max-w-2xl bg-background/95 backdrop-blur-lg shadow-lg rounded-full border border-border/50 px-6 py-3" 
+            ? "max-w-2xl bg-gray-50/95 backdrop-blur-lg shadow-lg rounded-full border border-border/50 px-6 py-3" 
             : "max-w-7xl"
         }`}>
           <div className="flex items-center justify-between">
@@ -115,7 +115,7 @@ const Navbar = () => {
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setIsMobileOpen(false)}
           />
-          <div className="absolute top-20 left-4 right-4 bg-background rounded-2xl shadow-xl p-6 animate-scale-in">
+          <div className="absolute top-20 left-4 right-4 bg-gray-50 rounded-2xl shadow-xl p-6 animate-scale-in">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <button
