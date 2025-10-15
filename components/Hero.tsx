@@ -37,18 +37,6 @@ const Hero = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center w-full">
           {/* Left Column - Content */}
           <div className="w-full space-y-4 sm:space-y-6 md:space-y-8 animate-fade-in-up text-center md:text-left">
-            {/* Logo/Favicon */}
-            <div className="flex justify-center md:justify-start mb-4 hidden md:flex">
-              <Image
-                src="/assets/favicon.png"
-                alt="Dental Prime Logo"
-                width={120}
-                height={120}
-                className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 object-contain"
-                priority
-              />
-            </div>
-            
             {/* Quick credibility badges */}
             <div className="flex flex-wrap justify-center md:justify-start gap-2 sm:gap-3 mb-4 sm:mb-6 max-w-2xl mx-auto md:mx-0">
               {[
