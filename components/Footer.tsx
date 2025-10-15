@@ -19,7 +19,7 @@ const Footer = () => {
           <div className="w-full">
             <div className="mb-3 sm:mb-4">
               <img 
-                src="/assets/dentalprime-branco.png" 
+                src="/assets/logo-s_degrade_branco_vazado_liso.png" 
                 alt="Dental Prime Logo" 
                 className="h-24 sm:h-28 md:h-32 w-auto object-contain rounded-xl"
               />

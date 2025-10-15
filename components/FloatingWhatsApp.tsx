@@ -8,7 +8,7 @@ const FloatingWhatsApp = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999]">
+    <div className="fixed bottom-6 right-6 z-50">
       {/* WhatsApp Button */}
       <button
         onClick={handleWhatsAppClick}

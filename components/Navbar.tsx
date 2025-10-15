@@ -18,6 +18,18 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileOpen]);
+
   const scrollToSection = (id: string) => {
     setIsMobileOpen(false);
     if (id === "inicio") {
@@ -41,9 +53,35 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Desktop & Tablet Navbar */}
+      {/* Mobile Navbar - Fixed, Simple */}
+      <nav className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
+        <div className="flex items-center justify-between px-4 py-4">
+          {/* Logo */}
+          <button 
+            onClick={() => scrollToSection("inicio")}
+            className="transition-transform duration-300 hover:scale-105"
+          >
+            <img 
+              src="/assets/dentalprime-branco.png" 
+              alt="Dental Prime" 
+              className="h-12 w-auto object-contain"
+            />
+          </button>
+
+          {/* Menu Button */}
+          <button
+            onClick={() => setIsMobileOpen(!isMobileOpen)}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            aria-label="Toggle menu"
+          >
+            <Menu className="h-6 w-6 text-primary" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Desktop Navbar - Floating */}
       <nav 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled 
             ? "py-4" 
             : "py-6"
@@ -55,8 +93,8 @@ const Navbar = () => {
             : "max-w-7xl"
         }`}>
           <div className="flex items-center justify-between">
-            {/* Left side - Navigation Links (Desktop) */}
-            <div className="hidden md:flex items-center gap-6">
+            {/* Left side - Navigation Links */}
+            <div className="flex items-center gap-6">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
@@ -68,77 +106,124 @@ const Navbar = () => {
                     hover:after:scale-x-100
                     ${isScrolled 
                       ? "text-foreground after:bg-secondary text-sm" 
-                      : "text-white after:bg-white text-base drop-shadow-lg"
+                      : "after:bg-secondary text-base drop-shadow-lg"
                     }
                   `}
+                  style={!isScrolled ? { color: '#306799' } : {}}
                 >
                   {link.label}
                 </button>
               ))}
             </div>
 
-            {/* Mobile Menu Button (Left) */}
-            <button
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className={`md:hidden p-2 rounded-lg transition-all duration-300 ${
-                isScrolled 
-                  ? "text-foreground hover:bg-secondary/10" 
-                  : "text-white hover:bg-white/10"
-              }`}
-            >
-              {isMobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-
             {/* Right side - Logo */}
             <button 
               onClick={() => scrollToSection("inicio")}
-              className="transition-all duration-300 hover:scale-105 ml-auto"
+              className="transition-all duration-300 hover:scale-105"
             >
               <img 
-                src="/assets/logo1.png" 
-                alt="Dental Prime Logo" 
+                src="/assets/dentalprime-branco.png" 
+                alt="Dental Prime - Branco" 
                 className={`w-auto object-contain transition-all duration-300 ${
                   isScrolled 
-                    ? "h-8 brightness-100" 
-                    : "h-12 brightness-0 invert drop-shadow-lg"
+                    ? "h-16 brightness-100" 
+                    : "h-24 brightness-100"
                 }`}
+                style={{ maxHeight: '96px' }}
               />
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
-      {isMobileOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
-          <div 
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setIsMobileOpen(false)}
-          />
-          <div className="absolute top-20 left-4 right-4 bg-gray-50 rounded-2xl shadow-xl p-6 animate-scale-in">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  className="text-left text-lg font-medium text-foreground hover:text-secondary transition-all duration-300 hover:translate-x-2 py-2"
-                >
-                  {link.label}
-                </button>
-              ))}
+      {/* Mobile Sidebar Menu */}
+      <div 
+        className={`md:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
+          isMobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        {/* Backdrop */}
+        <div 
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          onClick={() => setIsMobileOpen(false)}
+        />
+        
+        {/* Sidebar */}
+        <div 
+          className={`absolute top-0 right-0 h-full w-[85%] max-w-[320px] bg-white shadow-2xl transition-transform duration-300 ease-out ${
+            isMobileOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          {/* Sidebar Header */}
+          <div className="flex items-center justify-between p-5 border-b border-gray-200 bg-gradient-to-r from-primary/5 to-transparent">
+            <img 
+              src="/assets/dentalprime-branco.png" 
+              alt="Dental Prime" 
+              className="h-14 w-auto object-contain"
+            />
+            <button
+              onClick={() => setIsMobileOpen(false)}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              aria-label="Close menu"
+            >
+              <X className="h-6 w-6 text-gray-600" />
+            </button>
+          </div>
+          
+          {/* Sidebar Menu Items */}
+          <div className="flex flex-col h-[calc(100%-88px)]">
+            <nav className="flex-1 p-5">
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link, index) => (
+                  <button
+                    key={link.id}
+                    onClick={() => scrollToSection(link.id)}
+                    className="text-left text-base font-semibold text-gray-700 hover:text-primary hover:bg-primary/5 transition-all duration-200 py-3.5 px-4 rounded-lg group"
+                    style={{ 
+                      animationDelay: `${index * 50}ms`,
+                      animation: isMobileOpen ? 'slideInRight 0.3s ease-out forwards' : 'none'
+                    }}
+                  >
+                    <span className="flex items-center gap-2">
+                      {link.label}
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </nav>
+            
+            {/* WhatsApp Button - Fixed at bottom */}
+            <div className="p-5 border-t border-gray-200 bg-gradient-to-t from-gray-50 to-transparent">
               <Button 
                 variant="whatsapp" 
                 size="lg"
                 onClick={handleWhatsAppClick}
-                className="mt-4 w-full"
+                className="w-full shadow-lg"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 Falar no WhatsApp
               </Button>
+              <p className="text-xs text-gray-500 text-center mt-3">
+                Atendimento rápido e personalizado
+              </p>
             </div>
           </div>
         </div>
-      )}
+      </div>
+      
+      <style jsx>{`
+        @keyframes slideInRight {
+          from {
+            opacity: 0;
+            transform: translateX(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
     </>
   );
 };

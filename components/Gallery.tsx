@@ -28,7 +28,11 @@ const Gallery = () => {
     }
   ];
 
-  const openModal = () => setIsModalOpen(true);
+  const openModal = (index: number) => {
+    setCurrentImageIndex(index);
+    setIsModalOpen(true);
+  };
+  
   const closeModal = () => setIsModalOpen(false);
 
   const nextImage = () => {
@@ -88,14 +92,28 @@ const Gallery = () => {
             </p>
           </div>
           
-          <Button
-            onClick={openModal}
-            size="lg"
-            className="bg-white text-primary hover:bg-white/90 shadow-xl"
-          >
-            <Camera className="h-5 w-5 mr-2" />
-            Ver Todas as Fotos ({images.length})
-          </Button>
+          {/* Thumbnails Grid */}
+          <div className="grid grid-cols-2 gap-1.5 md:gap-4 w-40 md:w-full md:max-w-4xl md:grid-cols-4">
+            {images.map((image, index) => (
+              <button
+                key={index}
+                onClick={() => openModal(index)}
+                className="group relative aspect-square rounded-md md:rounded-xl overflow-hidden border-2 md:border-4 border-white/20 hover:border-white transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(max-width: 768px) 20vw, 25vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <Camera className="h-4 w-4 md:h-8 md:w-8 text-white drop-shadow-lg" />
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
