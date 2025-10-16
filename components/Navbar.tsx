@@ -92,7 +92,7 @@ const Navbar = () => {
             ? "max-w-2xl bg-gray-50/95 backdrop-blur-lg shadow-lg rounded-full border border-border/50 px-6 py-3" 
             : "max-w-7xl"
         }`}>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between px-5">
             {/* Left side - Navigation Links */}
             <div className="flex items-center gap-6">
               {navLinks.map((link) => (

@@ -29,9 +29,6 @@ const Hero = () => {
         />
       </div>
       
-      {/* Overlay for better text contrast */}
-      <div className="absolute inset-0 bg-white/70 w-full h-full" />
-      
       {/* Content */}
       <div className="container relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center w-full">
@@ -57,13 +54,25 @@ const Hero = () => {
             </div>
             
             {/* Main title */}
-            <h1 className="w-full text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.1]" style={{ color: '#306799' }}>
+            <h1 
+              className="w-full text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.1]" 
+              style={{ 
+                color: '#306799',
+                textShadow: '0 2px 10px rgba(255, 255, 255, 0.8), 0 4px 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4)'
+              }}
+            >
               <span className="block whitespace-nowrap">Seu Sorriso Perfeito</span>
               <span className="block whitespace-nowrap">Começa Aqui</span>
             </h1>
             
             {/* Subtitle */}
-            <p className="w-full text-[clamp(1rem,4vw,1.5rem)] max-w-xl mx-auto md:mx-0" style={{ color: '#2F3F4E' }}>
+            <p 
+              className="w-full text-[clamp(1rem,4vw,1.5rem)] max-w-xl mx-auto md:mx-0" 
+              style={{ 
+                color: '#2F3F4E',
+                textShadow: '0 2px 8px rgba(255, 255, 255, 0.9), 0 4px 16px rgba(255, 255, 255, 0.7)'
+              }}
+            >
               Agende sua avaliação pelo WhatsApp
             </p>
             
