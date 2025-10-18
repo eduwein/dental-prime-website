@@ -50,7 +50,7 @@ const HeroSection = () => {
       id="hero" 
       className="relative min-h-screen h-screen overflow-hidden"
       style={{
-        backgroundImage: 'url("/hero.png")',
+        backgroundImage: 'url("/invisalign/hero.png")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
