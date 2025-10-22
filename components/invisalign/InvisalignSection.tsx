@@ -300,8 +300,8 @@ const InvisalignSection = () => {
         </div>
 
         {/* CTA Final - Desktop Version */}
-                {/* CTA Final - Mobile and Desktop Optimized */}
-        <div ref={ctaRef} className={`text-center bg-white/90 backdrop-blur-sm rounded-2xl sm:rounded-3xl lg:rounded-[3rem] p-6 sm:p-8 lg:p-12 shadow-xl lg:shadow-2xl border border-gray-100 hover:border-[#29ABE0]/30 transition-all duration-1000 transform hover:-translate-y-1 lg:hover:-translate-y-2 relative overflow-hidden mx-4 sm:mx-0 ${
+                {/* CTA Final - Desktop Only (hidden on mobile) */}
+        <div ref={ctaRef} className={`hidden sm:block text-center bg-white/90 backdrop-blur-sm rounded-2xl sm:rounded-3xl lg:rounded-[3rem] p-6 sm:p-8 lg:p-12 shadow-xl lg:shadow-2xl border border-gray-100 hover:border-[#29ABE0]/30 transition-all duration-1000 transform hover:-translate-y-1 lg:hover:-translate-y-2 relative overflow-hidden mx-4 sm:mx-0 ${
           isCTAVisible 
             ? 'opacity-100 translate-y-0' 
             : 'opacity-0 translate-y-8'

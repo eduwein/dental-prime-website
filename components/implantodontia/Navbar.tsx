@@ -8,6 +8,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
+  const doctorName = process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,7 +76,7 @@ export default function Navbar() {
             } ${isScrolled ? 'text-xl' : 'text-xl md:text-2xl'}`}
             style={!isScrolled ? { textShadow: '0 0 0 rgba(255, 255, 255, 0), 1px 1px 3px rgba(255, 255, 255, 0.9)' } : {}}
             >
-              Dr Eduardo
+              {doctorName}
             </div>
           </div>
 
