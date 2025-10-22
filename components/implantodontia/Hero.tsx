@@ -11,7 +11,7 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center overflow-hidden pt-20 md:pt-16"
       style={{
-        backgroundImage: "url('/periodontia/fundo-hero.png')",
+        backgroundImage: "url('/hero-implantes.jpg')",
         backgroundSize: 'cover',
         backgroundPosition: '70% center',
         backgroundRepeat: 'no-repeat',

@@ -26,7 +26,7 @@ export default function About() {
               {/* Logo */}
               <div className="mb-4 md:mb-6">
                 <img
-                  src="/periodontia/Logo 1.png"
+                  src="/logo-implante.png"
                   alt="Implantodontia Dr. Eduardo"
                   className="h-12 md:h-16 w-auto drop-shadow-lg"
                 />

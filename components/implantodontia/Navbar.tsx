@@ -64,7 +64,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
-              src="/periodontia/Logo 1.png"
+              src="/logo-implante.png"
               alt="Logo Dr. Eduardo"
               className={`w-auto transition-all duration-300 ${
                 isScrolled ? 'h-10' : 'h-10 md:h-12'
