@@ -29,7 +29,8 @@ const ContactSection = () => {
 
   const handleWhatsAppClick = () => {
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
-    const message = "Olá! Gostaria de agendar uma consulta para Invisalign com Dr. Eduardo";
+    const doctorName = process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo';
+    const message = `Olá! Gostaria de agendar uma consulta para Invisalign com ${doctorName}`;
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -438,7 +439,7 @@ const ContactSection = () => {
                   playsInline
                   className="w-full h-auto rounded-2xl shadow-2xl"
                 >
-                  <source src="/invisalign/invisalign/video1.mp4" type="video/mp4" />
+                  <source src="/invisalign/video1.mp4" type="video/mp4" />
                   Seu navegador não suporta o elemento de vídeo.
                 </video>
               </div>

@@ -34,7 +34,8 @@ const HeroSection = () => {
 
   const handleWhatsAppClick = () => {
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
-    const message = "Olá! Gostaria de agendar uma avaliação para Invisalign com Dr. Eduardo";
+    const doctorName = process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo';
+    const message = `Olá! Gostaria de agendar uma avaliação para Invisalign com ${doctorName}`;
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -77,7 +78,7 @@ const HeroSection = () => {
           {/* Subtitle - Mobile Optimized */}
           <div className={`space-y-2 sm:space-y-3 px-2 sm:px-0 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '300ms' }}>
             <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white font-bold">
-              Dr. Eduardo - Especialista em Ortodontia
+              {process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo'} - {process.env.NEXT_PUBLIC_DOCTOR_TITLE || 'Especialista em Ortodontia'}
             </h2>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-3">
               <div className="flex space-x-1">

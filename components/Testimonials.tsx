@@ -11,34 +11,64 @@ const Testimonials = () => {
 
   const testimonials = [
     {
-      name: "Ana Paula Costa",
-      text: "Experiência incrível! A equipe é super atenciosa e o resultado ficou perfeito. Meu sorriso nunca esteve tão bonito!",
+      name: "Lauri Corrêa",
+      text: "Excelentes profissionais, tanto o Dr. Eduardo quanto a Dr. Vanessa. Muito obrigado pelo carinho e dedicação por me devolverem a vontade de sorrir. Há muito obrigado para a Bianca também. Todos profissionais excelentes.",
       rating: 5,
-      date: "Há 2 semanas"
+      date: "Avaliação verificada"
     },
     {
-      name: "Carlos Eduardo",
-      text: "Fiz implantes dentários e o processo foi muito mais tranquilo do que imaginava. Profissionais extremamente competentes!",
+      name: "Luiz Fernando Alves",
+      text: "Tem muito bom atendimento e presta um ótimo serviço. Recomendo a todos.",
       rating: 5,
-      date: "Há 1 mês"
+      date: "Avaliação verificada"
     },
     {
-      name: "Marina Oliveira",
-      text: "O clareamento dental superou minhas expectativas. Atendimento cinco estrelas e ambiente super confortável!",
+      name: "Luciana Dumcke",
+      text: "Profissionalismo e carinho com o paciente. Grata por tudo que tem feito por mim e por minha família!",
       rating: 5,
-      date: "Há 3 semanas"
+      date: "Avaliação verificada"
     },
     {
-      name: "Roberto Silva",
-      text: "Melhor clínica odontológica que já conheci. Tecnologia de ponta e resultados impecáveis!",
+      name: "Maria Ines Wolf",
+      text: "Foi maravilhoso o resultado. Dr Eduardo, um amor de pessoa, foi responsável por me trazer de volta a vontade de sorrir sem medo e vergonha.",
       rating: 5,
-      date: "Há 1 semana"
+      date: "Avaliação verificada"
     },
     {
-      name: "Juliana Fernandes",
-      text: "Equipe maravilhosa e muito profissional. Recomendo de olhos fechados!",
+      name: "Anderson Lacerda (Dj Lacerda)",
+      text: "Ambiente top, climatizado, atendimento excelente e profissionais experientes.",
       rating: 5,
-      date: "Há 4 dias"
+      date: "Avaliação verificada"
+    },
+    {
+      name: "Denise Weingaertner",
+      text: "Excelentes profissionais. Qualificados e atenciosos. Super recomendo.",
+      rating: 5,
+      date: "Avaliação verificada"
+    },
+    {
+      name: "Eric Kessler",
+      text: "Atendimento EXCEPCIONAL, muito conhecimento e profissionalismo. Fiz extensos tratamentos dentários e me deixaram ainda mais lindo. Parabéns.",
+      rating: 5,
+      date: "Avaliação verificada"
+    },
+    {
+      name: "Studio Joias by Sil Mazzurana",
+      text: "Amo muito ir no consultório, mãos de fadas que a Dra Vanessa tem, me deixa tranquila e cuida de todos da minha família.",
+      rating: 5,
+      date: "Avaliação verificada"
+    },
+    {
+      name: "Neli Silva",
+      text: "Muito obrigado pelo bom atendimento, muito eficiente e muito humano, adorei já indiquei para amigos e familiares. 🤩🤩🤩",
+      rating: 5,
+      date: "Avaliação verificada"
+    },
+    {
+      name: "Rochele da Silva Santaiana",
+      text: "Poderia dizer que é 10 estrelas. Tratamento sério, responsável e muito humano, confio e recomendo.",
+      rating: 5,
+      date: "Avaliação verificada"
     }
   ];
 
@@ -56,8 +86,11 @@ const Testimonials = () => {
     return [prev, currentIndex, next];
   };
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Quero ser o próximo a sorrir com confiança! Gostaria de agendar uma consulta.", "_blank");
+    const message = encodeURIComponent("Olá! Quero ser o próximo a sorrir com confiança! Gostaria de agendar uma consulta.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (
@@ -77,14 +110,14 @@ const Testimonials = () => {
             </h2>
           </div>
           <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2 flex-wrap">
-            <span className="text-4xl sm:text-5xl font-bold text-foreground">4.9</span>
+            <span className="text-4xl sm:text-5xl font-bold text-foreground">5.0</span>
             <div className="flex flex-col items-start">
               <div className="flex gap-0.5">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="h-4 w-4 sm:h-5 sm:w-5 fill-yellow-400 text-yellow-400" />
                 ))}
               </div>
-              <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">Baseado em 50+ avaliações</span>
+              <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">Baseado em 35+ avaliações</span>
             </div>
           </div>
         </div>

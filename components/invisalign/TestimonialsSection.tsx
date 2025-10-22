@@ -137,9 +137,6 @@ const TestimonialsSection = () => {
               <span style={{ color: '#EA4335' }}>e</span>
             </span>
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl lg:max-w-3xl mx-auto leading-relaxed px-4 sm:px-2 lg:px-0">
-            Histórias reais de transformação com Invisalign. Veja o que nossos pacientes dizem sobre o tratamento.
-          </p>
           <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-[#29ABE0] to-[#115DA8] mx-auto mt-4 sm:mt-6 rounded-full"></div>
         </div>
 

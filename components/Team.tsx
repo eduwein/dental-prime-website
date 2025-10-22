@@ -10,7 +10,7 @@ const Team = () => {
       name: "Dr. Eduardo",
       specialty: "Cirurgião-Dentista",
       image: "/assets/dr eduardo.png",
-      description: "Especialista em Odontologia Estética e Reabilitação Oral"
+      description: "Especialista em Ortodontia e Reabilitação Oral"
     },
     {
       name: "Dra. Vanessa",
@@ -20,8 +20,11 @@ const Team = () => {
     }
   ];
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Gostaria de agendar uma consulta com os especialistas.", "_blank");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta com os especialistas.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (

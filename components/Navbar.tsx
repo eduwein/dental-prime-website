@@ -39,9 +39,12 @@ const Navbar = () => {
     }
   };
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+
   const handleWhatsAppClick = () => {
     setIsMobileOpen(false);
-    window.open("https://wa.me/5511999999999?text=Olá! Vim do site e gostaria de agendar uma consulta.", "_blank");
+    const message = encodeURIComponent("Olá! Vim do site e gostaria de agendar uma consulta.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   const navLinks = [

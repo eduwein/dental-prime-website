@@ -34,7 +34,8 @@ const AboutDoctor = () => {
 
   const handleWhatsAppClick = () => {
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
-    const message = "Olá! Tenho interesse no tratamento Invisalign com Dr. Eduardo, podem me dar mais informações?";
+    const doctorName = process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo';
+    const message = `Olá! Tenho interesse no tratamento Invisalign com ${doctorName}, podem me dar mais informações?`;
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -81,7 +82,7 @@ const AboutDoctor = () => {
                 <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-[#29ABE0] to-[#115DA8] rounded-full mx-auto lg:mx-0"></div>
               </div>
               <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0 px-2 sm:px-0">
-                <span className="font-semibold text-[#115DA8]">Mais de 15 anos dedicados</span> exclusivamente à ortodontia, com formação avançada em alinhadores invisíveis e mais de 800 sorrisos transformados com resultados excepcionais e satisfação garantida.
+                <span className="font-semibold text-[#115DA8]">Mais de 15 anos dedicados</span> à ortodontia, com formação avançada em alinhadores invisíveis e mais de 800 sorrisos transformados com resultados excepcionais e satisfação garantida.
               </p>
             </div>
 
@@ -141,7 +142,7 @@ const AboutDoctor = () => {
                     <Award className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                   </div>
                   <div>
-                    <div className="font-bold text-gray-800 text-base sm:text-lg group-hover:text-[#29ABE0] transition-colors duration-300">Invisalign doctor</div>
+                    <div className="font-bold text-gray-800 text-base sm:text-lg group-hover:text-[#29ABE0] transition-colors duration-300">Invisalign Doctor</div>
                     <div className="text-gray-600 text-sm leading-relaxed">Certificação avançada em alinhadores invisíveis • Excelência comprovada.</div>
                   </div>
                 </div>

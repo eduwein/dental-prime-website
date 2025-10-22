@@ -16,7 +16,8 @@ const WhatsAppFloat = () => {
 
   const handleWhatsAppClick = () => {
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
-    const message = "Olá! Gostaria de agendar uma avaliação para Invisalign com Dr. Eduardo 🦷✨";
+    const doctorName = process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo';
+    const message = `Olá! Gostaria de agendar uma avaliação para Invisalign com ${doctorName} 🦷✨`;
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };

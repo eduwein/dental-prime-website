@@ -4,7 +4,7 @@ import WhatsAppCTA from './WhatsAppCTA';
 import { Award, Shield, Clock, CheckCircle2 } from 'lucide-react';
 
 export default function Hero() {
-  const cro = process.env.NEXT_PUBLIC_CRO || 'CRO-SP 12345';
+  const cro = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_CRO || 'CRO-RS 16159';
   
   return (
     <section

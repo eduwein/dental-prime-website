@@ -21,11 +21,11 @@ const FAQ = () => {
     },
     {
       question: "Com que frequência devo visitar o dentista?",
-      answer: "Recomendamos visitar o dentista a cada 6 meses para check-ups preventivos e limpeza. Em nossa clínica odontológica, oferecemos a primeira consulta gratuita para avaliar sua saúde bucal e criar um plano de cuidados personalizado."
+      answer: "Recomendamos visitar o dentista a cada 6 meses para check-ups preventivos e limpeza. Em nossa clínica odontológica, te avisamos por whatsapp quando é hora de voltar."
     },
     {
       question: "A clínica odontológica Dental Prime aceita convênio?",
-      answer: "Sim! Nossa clínica odontológica trabalha com os principais convênios do mercado. Entre em contato pelo WhatsApp para verificar se aceitamos seu plano e agende uma consulta com nosso dentista."
+      answer: "Nossa clínica odontológica oferece um atendimento 100% particular, com foco em qualidade, conforto e exclusividade. Cada paciente recebe atenção personalizada e tratamentos planejados sob medida."
     },
     {
       question: "Os tratamentos com o dentista são dolorosos?",
@@ -37,8 +37,11 @@ const FAQ = () => {
     }
   ];
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Não encontrei minha resposta no FAQ. Gostaria de tirar uma dúvida.", "_blank");
+    const message = encodeURIComponent("Olá! Não encontrei minha resposta no FAQ. Gostaria de tirar uma dúvida.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (

@@ -44,8 +44,8 @@ export default function Services() {
               key={index}
               className="bg-gradient-to-br from-gray-50 to-peach-50 rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
             >
-              <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-gradient-to-br from-peach-200 to-peach-300 flex items-center justify-center mb-4 md:mb-6">
-                <service.icon className="text-white" size={24} />
+              <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-gradient-to-br from-peach-400 to-peach-500 flex items-center justify-center mb-4 md:mb-6">
+                <service.icon className="text-gray-900" size={28} />
               </div>
               <h3 className="text-lg md:text-xl font-medium text-gray-800 mb-2 md:mb-3">
                 {service.title}

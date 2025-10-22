@@ -3,8 +3,11 @@
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const FloatingWhatsApp = () => {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+  
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Vim do site e gostaria de saber mais sobre os tratamentos.", "_blank");
+    const message = encodeURIComponent("Olá! Vim do site e gostaria de saber mais sobre os tratamentos.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (

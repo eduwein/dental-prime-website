@@ -3,8 +3,16 @@ import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const Footer = () => {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+  const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || '5130374226';
+  const clinicEmail = process.env.NEXT_PUBLIC_CLINIC_EMAIL || 'contato@dentalprime.com.br';
+  const clinicAddress = process.env.NEXT_PUBLIC_CLINIC_ADDRESS || 'Endereço não configurado';
+  const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com';
+  const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com';
+
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999", "_blank");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta na Dental Prime.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   const scrollToSection = (id: string) => {
@@ -70,32 +78,31 @@ const Footer = () => {
                   onClick={handleWhatsAppClick}
                   className="text-primary-foreground/80 hover:text-whatsapp transition-colors font-semibold text-left"
                 >
-                  (11) 99999-9999
+                  {whatsappNumber.replace(/^55/, '').replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3')}
                 </button>
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0 mt-0.5" />
                 <a 
-                  href="tel:1133334444"
+                  href={`tel:${phoneNumber}`}
                   className="text-primary-foreground/80 hover:text-secondary transition-colors"
                 >
-                  (11) 3333-4444
+                  {phoneNumber.replace(/^55/, '').replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3')}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0 mt-0.5" />
                 <a 
-                  href="mailto:contato@dentalprime.com.br"
+                  href={`mailto:${clinicEmail}`}
                   className="text-primary-foreground/80 hover:text-secondary transition-colors break-all"
                 >
-                  contato@dentalprime.com.br
+                  {clinicEmail}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-secondary flex-shrink-0 mt-0.5" />
                 <span className="text-primary-foreground/80 leading-relaxed">
-                  Av. Paulista, 1000<br />
-                  São Paulo, SP
+                  {clinicAddress}
                 </span>
               </li>
             </ul>
@@ -110,7 +117,9 @@ const Footer = () => {
             <p className="text-primary-foreground/80 text-xs sm:text-sm mb-3 sm:mb-4">
               pelo WhatsApp
             </p>
-            <p className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">(11) 99999-9999</p>
+            <p className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">
+              {whatsappNumber.replace(/^55/, '').replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3')}
+            </p>
             <button 
               onClick={handleWhatsAppClick}
               className="text-whatsapp hover:text-whatsapp/80 transition-colors text-xs sm:text-sm font-semibold underline"
@@ -123,7 +132,7 @@ const Footer = () => {
         {/* Redes Sociais */}
         <div className="flex justify-center gap-4 sm:gap-6 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-primary-foreground/10 w-full">
           <a 
-            href="https://instagram.com" 
+            href={instagramUrl} 
             target="_blank" 
             rel="noopener noreferrer"
             className="hover:text-secondary transition-colors"
@@ -132,7 +141,7 @@ const Footer = () => {
             <Instagram className="h-5 w-5 sm:h-6 sm:w-6" />
           </a>
           <a 
-            href="https://facebook.com" 
+            href={facebookUrl} 
             target="_blank" 
             rel="noopener noreferrer"
             className="hover:text-secondary transition-colors"

@@ -1,8 +1,11 @@
 "use client";  
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";const BeforeAfter = () => {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+  
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Quero essa transformação! Gostaria de agendar uma avaliação.", "_blank");
+    const message = encodeURIComponent("Olá! Quero essa transformação! Gostaria de agendar uma avaliação.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (

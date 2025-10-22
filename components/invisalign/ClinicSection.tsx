@@ -28,10 +28,10 @@ const ClinicSection = () => {
   }, []);
 
   const clinicImages = [
-    "/Vivian - Clínica-25.jpg",
-    "/Vivian - Clínica-29.jpg", 
-    "/Vivian - consultórios-1.jpg",
-    "/Vivian - consultórios-30.jpg"
+    "/invisalign/Vivian - Clínica-25.jpg",
+    "/invisalign/Vivian - Clínica-29.jpg", 
+    "/invisalign/Vivian - consultórios-1.jpg",
+    "/invisalign/Vivian - consultórios-30.jpg"
   ];
 
   const handleWhatsAppClick = () => {

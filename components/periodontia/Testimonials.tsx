@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Star, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
-import Wave from './Wave';
 
 const testimonials = [
 	{
@@ -88,9 +87,7 @@ export default function Testimonials() {
 	);
 
 	return (
-		<>
-			<Wave variant="bottom" color="#e3d0c9" />
-			<section id="depoimentos" className="min-h-screen flex flex-col justify-center bg-peach-400 py-12 md:py-20 lg:py-24">
+		<section id="depoimentos" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24" style={{ backgroundColor: '#e3d0c9' }}>
 				<div className="container mx-auto px-4 sm:px-6">
 					<div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
 						<h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.8)' }}>
@@ -200,6 +197,5 @@ export default function Testimonials() {
 					</div>
 				</div>
 			</section>
-		</>
 	);
 }

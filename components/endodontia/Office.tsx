@@ -50,15 +50,6 @@ export default function Office() {
                 alt={image.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 md:p-6">
-                <h3 className="text-lg md:text-xl font-medium text-white mb-0.5 md:mb-1">
-                  {image.title}
-                </h3>
-                <p className="text-white/80 text-xs md:text-sm">
-                  {image.description}
-                </p>
-              </div>
             </div>
           ))}
         </div>

@@ -5,8 +5,22 @@ import { MapPin, Clock, Phone, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const Location = () => {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+  const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || '5130374226';
+  const clinicName = process.env.NEXT_PUBLIC_CLINIC_NAME || 'Dental Prime';
+  const clinicAddress = process.env.NEXT_PUBLIC_CLINIC_ADDRESS || 'Endereço não configurado';
+  const clinicEmail = process.env.NEXT_PUBLIC_CLINIC_EMAIL || 'contato@dentalprime.com.br';
+  const morningStart = process.env.NEXT_PUBLIC_MORNING_START || '08:30';
+  const morningEnd = process.env.NEXT_PUBLIC_MORNING_END || '11:30';
+  const afternoonStart = process.env.NEXT_PUBLIC_AFTERNOON_START || '13:30';
+  const afternoonEnd = process.env.NEXT_PUBLIC_AFTERNOON_END || '18:00';
+  const businessDays = process.env.NEXT_PUBLIC_BUSINESS_DAYS || 'Segunda à Sexta';
+  const saturdayHours = process.env.NEXT_PUBLIC_SATURDAY_HOURS || 'Fechado';
+  const mapEmbedUrl = process.env.NEXT_PUBLIC_MAP_EMBED_URL || '';
+
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Gostaria de mais informações sobre a clínica.", "_blank");
+    const message = encodeURIComponent("Olá! Gostaria de mais informações sobre a clínica.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   const handleMapsClick = () => {
@@ -38,7 +52,7 @@ const Location = () => {
               <svg className="h-5 w-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
               </svg>
-              <span className="text-sm sm:text-base font-semibold text-primary">Estacionamento</span>
+              <span className="text-sm sm:text-base font-semibold text-primary">Região de fácil estacionamento</span>
             </div>
           </div>
         </div>
@@ -59,12 +73,11 @@ const Location = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Endereço</p>
                       <p className="text-primary-foreground/90 text-xs sm:text-sm leading-relaxed mb-2">
-                        Av. Paulista, 1000 - Bela Vista<br />
-                        São Paulo, SP - 01310-100
+                        {clinicAddress}
                       </p>
                       <div className="bg-secondary/20 rounded-lg p-2 mb-2">
                         <p className="text-xs sm:text-sm font-semibold text-secondary-foreground">
-                          🎯 Localização Central • Fácil Acesso por Metrô e Ônibus
+                          🎯 Localização Central • Fácil Acesso
                         </p>
                       </div>
                       <button 
@@ -84,8 +97,8 @@ const Location = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Horário</p>
                       <div className="text-primary-foreground/90 text-xs sm:text-sm space-y-1">
-                        <p>Seg - Sex: 8h às 18h</p>
-                        <p>Sábado: 8h às 12h</p>
+                        <p>{businessDays}: {morningStart} - {morningEnd} / {afternoonStart} - {afternoonEnd}</p>
+                        <p>Sábado: {saturdayHours}</p>
                         <p>Domingo: Fechado</p>
                       </div>
                     </div>
@@ -99,7 +112,7 @@ const Location = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-whatsapp-foreground mb-1 text-sm sm:text-base">WhatsApp</p>
                       <p className="text-whatsapp-foreground text-base sm:text-lg font-bold mb-1">
-                        (11) 99999-9999
+                        {whatsappNumber.replace(/^55/, '').replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3')}
                       </p>
                       <p className="text-whatsapp-foreground/90 text-xs sm:text-sm mb-2 sm:mb-3">
                         Resposta rápida e agendamento fácil!
@@ -123,10 +136,10 @@ const Location = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Telefone</p>
                       <a 
-                        href="tel:1133334444"
+                        href={`tel:${phoneNumber}`}
                         className="text-primary-foreground/90 hover:text-secondary transition-colors text-xs sm:text-sm"
                       >
-                        (11) 3333-4444
+                        {phoneNumber.replace(/^55/, '').replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3')}
                       </a>
                     </div>
                   </CardContent>
@@ -139,10 +152,10 @@ const Location = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-primary-foreground mb-1 text-sm sm:text-base">Email</p>
                       <a 
-                        href="mailto:contato@dentalprime.com.br"
+                        href={`mailto:${clinicEmail}`}
                         className="text-primary-foreground/90 hover:text-secondary transition-colors text-xs sm:text-sm break-all"
                       >
-                        contato@dentalprime.com.br
+                        {clinicEmail}
                       </a>
                     </div>
                   </CardContent>
@@ -155,14 +168,14 @@ const Location = () => {
           <div className="h-[400px] sm:h-[500px] md:h-[600px] lg:h-full min-h-[400px] animate-fade-in w-full">
             <div className="w-full h-full rounded-xl sm:rounded-2xl overflow-hidden shadow-strong">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975833960455!2d-46.656619!3d-23.561684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                src={mapEmbedUrl}
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy" 
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Localização da Dental Prime"
+                title={`Localização ${clinicName}`}
               />
             </div>
           </div>

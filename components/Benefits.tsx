@@ -40,8 +40,11 @@ const Benefits = () => {
     { icon: CheckCircle, text: "Pós-atendimento Garantido" }
   ];
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Fiquei interessado(a) nos serviços da Dental Prime.", "_blank");
+    const message = encodeURIComponent("Olá! Fiquei interessado(a) nos serviços da Dental Prime.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (
@@ -100,24 +103,6 @@ const Benefits = () => {
                 </div>
               </CardContent>
             </Card>
-          ))}
-        </div>
-
-        {/* Highlights em grid */}
-        <div className="w-full grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4 mb-6 sm:mb-8 md:mb-10 lg:mb-12 max-w-5xl mx-auto">
-          {highlights.map((highlight, index) => (
-            <div
-              key={index}
-              className="group flex items-center gap-2.5 sm:gap-3 md:gap-4 p-3 sm:p-4 md:p-5 rounded-lg sm:rounded-xl bg-white border-2 border-border hover:border-secondary/50 hover:shadow-lg transition-all duration-300 w-full animate-fade-in hover:scale-105"
-              style={{ animationDelay: `${index * 0.05}s` }}
-            >
-              <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <highlight.icon className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-secondary" />
-              </div>
-              <span className="text-xs sm:text-sm md:text-base font-bold text-foreground leading-tight flex-1 min-w-0 group-hover:text-secondary transition-colors duration-300">
-                {highlight.text}
-              </span>
-            </div>
           ))}
         </div>
         

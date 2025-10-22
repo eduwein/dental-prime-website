@@ -10,7 +10,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Dental Prime - Seu Sorriso Perfeito",
-  description: "Clínica odontológica especializada em transformar sorrisos. Agende sua avaliação gratuita pelo WhatsApp.",
+  description: "Clínica odontológica especializada em transformar sorrisos. Agende sua consulta pelo WhatsApp.",
   icons: {
     icon: "/assets/favicon.png",
     shortcut: "/assets/favicon.png",

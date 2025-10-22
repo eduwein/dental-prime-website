@@ -49,12 +49,8 @@ const FAQSection = () => {
       answer: "O Invisalign é eficaz para a maioria dos casos ortodônticos, incluindo dentes tortos, espaçados, apinhados e problemas de mordida. Durante a avaliação inicial, Dr. Eduardo determinará se o Invisalign é a melhor opção para o seu caso específico."
     },
     {
-      question: "Como é o processo de avaliação inicial?",
-      answer: "A avaliação inicial inclui: exame clínico completo, análise do histórico odontológico, simulação digital 3D do resultado final e elaboração do plano de tratamento personalizado."
-    },
-    {
       question: "Qual o valor do tratamento Invisalign?",
-      answer: "O investimento varia conforme a complexidade do caso e duração do tratamento. Oferecemos diferentes formas de pagamento e parcelamento para tornar o tratamento acessível. Na consulta, você receberá um orçamento detalhado e personalizado."
+      answer: "O investimento varia conforme a complexidade do caso e duração do tratamento. Oferecemos diferentes formas de pagamento e parcelamento para tornar o tratamento acessível."
     },
     {
       question: "O tratamento com Invisalign causa dor ou desconforto?",

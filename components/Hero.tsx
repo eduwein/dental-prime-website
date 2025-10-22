@@ -7,8 +7,11 @@ import { Award } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const Hero = () => {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+  
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/5511999999999?text=Olá! Gostaria de agendar uma avaliação gratuita.", "_blank");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta.");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   const scrollToTreatments = () => {
@@ -38,7 +41,7 @@ const Hero = () => {
             <div className="flex flex-wrap justify-center md:justify-start gap-2 sm:gap-3 mb-4 sm:mb-6 max-w-2xl mx-auto md:mx-0">
               {[
                 { icon: Award, text: "+15 Anos Experiência" },
-                { icon: WhatsAppIcon, text: "Suporte 24/7" }
+                { icon: WhatsAppIcon, text: "Equipe Completa e Especializada" }
               ].map((item, index) => (
                 <div 
                   key={index} 

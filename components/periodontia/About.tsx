@@ -1,13 +1,13 @@
 import { Award, Heart, Shield } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
-import Wave from './Wave';
 
 export default function About() {
-  const cro = process.env.NEXT_PUBLIC_CRO || 'CRO-RS 16:159';
+  const cro = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_CRO || 'CRO-RS 16159';
+  const doctorName = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_NAME || 'Dra Vanessa';
+  const doctorTitle = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_TITLE || 'Especialista em Periodontia';
   
   return (
-    <>
-      <section id="sobre" className="py-12 md:py-20 lg:py-24 bg-peach-400">
+    <section id="sobre" className="py-12 md:py-20 lg:py-24" style={{ backgroundColor: '#e3d0c9' }}>
         <div className="container mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           <div className="relative order-1 md:order-none">
@@ -33,10 +33,10 @@ export default function About() {
               </div>
               
               <h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.6)' }}>
-                Dra Vanessa
+                {doctorName}
               </h2>
               <h3 className="text-xl md:text-2xl text-gray-800 font-medium drop-shadow-md" style={{ textShadow: '1px 1px 3px rgba(255, 255, 255, 0.6)' }}>
-                Especialista em Periodontia
+                {doctorTitle}
               </h3>
               
               {/* Badge CRO */}
@@ -111,7 +111,5 @@ export default function About() {
         </div>
       </div>
     </section>
-    <Wave variant="top" color="#e3d0c9" />
-    </>
   );
 }

@@ -45,15 +45,20 @@ const Treatments = () => {
     setCurrentIndex(0);
   }, [isMobile]);
 
+  // Auto-rotação a cada 5 segundos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => {
+        const itemsToShow = isMobile ? 1 : 3;
+        const totalPagesAdjusted = Math.ceil(treatments.length / itemsToShow);
+        return (prev + 1) % totalPagesAdjusted;
+      });
+    }, 5000); // 5 segundos
+
+    return () => clearInterval(interval);
+  }, [isMobile]);
+
   const treatments = [
-    {
-      icon: Smile,
-      title: "Aparelhos ortodônticos",
-      description: "Corrija o alinhamento dos dentes com aparelhos fixos ou móveis personalizados para um sorriso perfeito.",
-      benefits: ["Correção de mordida", "Alinhamento dental", "Melhora da estética facial"],
-      duration: "12-24 meses",
-      badge: "Popular"
-    },
     {
       icon: Zap,
       title: "Invisalign",
@@ -77,6 +82,14 @@ const Treatments = () => {
       benefits: ["Previne perdas dentárias", "Elimina sangramento", "Gengivas saudáveis"],
       duration: "Variável",
       badge: "Essencial"
+    },
+    {
+      icon: Smile,
+      title: "Aparelhos ortodônticos",
+      description: "Corrija o alinhamento dos dentes com aparelhos fixos ou móveis personalizados para um sorriso perfeito.",
+      benefits: ["Correção de mordida", "Alinhamento dental", "Melhora da estética facial"],
+      duration: "12-24 meses",
+      badge: "Popular"
     },
     {
       icon: Stethoscope,
@@ -139,7 +152,7 @@ const Treatments = () => {
       title: "Clareamento Dental",
       description: "Dentes mais brancos e brilhantes com clareamento a laser ou caseiro supervisionado.",
       benefits: ["Resultado rápido", "Tons mais claros", "Seguro e eficaz"],
-      duration: "1-3 sessões",
+      duration: "1-4 sessões",
       badge: "Popular"
     },
     {
@@ -185,9 +198,11 @@ const Treatments = () => {
     return treatments.slice(start, start + itemsToShow);
   };
 
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
+
   const handleWhatsAppClick = (treatment: string) => {
     const message = encodeURIComponent(`Olá! Gostaria de saber mais sobre ${treatment}.`);
-    window.open(`https://wa.me/5511999999999?text=${message}`, "_blank");
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (
