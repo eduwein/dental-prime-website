@@ -130,9 +130,9 @@ export default function Services() {
             </div>
             <div className="relative order-first md:order-last">
               <img
-                src="/periodontia/atendendo.png"
+                src="/eduardo-atendendo.jpg"
                 alt="Dr. Eduardo atendendo paciente"
-                className="w-full h-full object-cover aspect-square rounded-xl md:rounded-2xl shadow-xl"
+                className="w-full h-full object-cover aspect-[3/4] rounded-xl md:rounded-2xl shadow-xl"
               />
               <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 bg-white rounded-xl md:rounded-2xl p-3 md:p-4 shadow-xl border-2 border-[#29ABE0]/20">
                 <div className="text-center">
