@@ -89,9 +89,9 @@ export default function Contact() {
             </div>
 
             {/* Telefone Card */}
-            <div className="bg-gradient-to-br from-[#29ABE0]/10 to-white rounded-2xl p-8 shadow-lg border-2 border-[#29ABE0]/20">
-              <div className="w-16 h-16 rounded-full bg-[#29ABE0]/20 flex items-center justify-center mb-4">
-                <Phone className="text-[#29ABE0]" size={32} />
+            <div className="bg-gradient-to-br from-[#2e679a]/10 to-white rounded-2xl p-8 shadow-lg border-2 border-[#2e679a]/20">
+              <div className="w-16 h-16 rounded-full bg-[#2e679a]/20 flex items-center justify-center mb-4">
+                <Phone className="text-[#2e679a]" size={32} />
               </div>
               <h3 className="text-2xl font-light text-gray-800 mb-2">Telefone Fixo</h3>
               <p className="text-gray-600 mb-4">
@@ -99,7 +99,7 @@ export default function Contact() {
               </p>
               <a
                 href={`tel:+55${phoneNumber}`}
-                className="text-[#29ABE0] hover:text-[#115DA8] font-medium flex items-center gap-2"
+                className="text-[#2e679a] hover:text-[#2e679a] font-medium flex items-center gap-2"
               >
                 {formatPhone(phoneNumber)}
                 <span className="text-sm">→</span>
@@ -110,10 +110,10 @@ export default function Contact() {
           {/* Informações Adicionais */}
           <div className="grid md:grid-cols-2 gap-8">
             {/* Horário */}
-            <div className="bg-gradient-to-br from-gray-50 to-[#29ABE0]/10 rounded-2xl p-8 shadow-lg">
+            <div className="bg-gradient-to-br from-gray-50 to-[#2e679a]/10 rounded-2xl p-8 shadow-lg">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#29ABE0]/20 flex items-center justify-center">
-                  <Clock className="text-[#29ABE0]" size={24} />
+                <div className="w-12 h-12 rounded-full bg-[#2e679a]/20 flex items-center justify-center">
+                  <Clock className="text-[#2e679a]" size={24} />
                 </div>
                 <h4 className="text-xl font-medium text-gray-800">Horário de Atendimento</h4>
               </div>
@@ -137,10 +137,10 @@ export default function Contact() {
             </div>
 
             {/* Endereço */}
-            <div className="bg-gradient-to-br from-gray-50 to-[#29ABE0]/10 rounded-2xl p-8 shadow-lg">
+            <div className="bg-gradient-to-br from-gray-50 to-[#2e679a]/10 rounded-2xl p-8 shadow-lg">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#29ABE0]/20 flex items-center justify-center">
-                  <MapPin className="text-[#29ABE0]" size={24} />
+                <div className="w-12 h-12 rounded-full bg-[#2e679a]/20 flex items-center justify-center">
+                  <MapPin className="text-[#2e679a]" size={24} />
                 </div>
                 <h4 className="text-xl font-medium text-gray-800">Localização</h4>
               </div>

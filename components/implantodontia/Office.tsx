@@ -5,12 +5,12 @@ import WhatsAppCTA from './WhatsAppCTA';
 
 const officeImages = [
   {
-    src: '/periodontia/Consultorio1.jpg',
+    src: '/consul 1.jpg',
     title: 'Recepção',
     description: 'Ambiente acolhedor e confortável',
   },
   {
-    src: '/periodontia/Consultorio2.jpg',
+    src: '/consul 2.jpg',
     title: 'Consultório',
     description: 'Equipamentos modernos e esterilizados',
   },
@@ -54,21 +54,21 @@ export default function Office() {
           ))}
         </div>
 
-        <div className="bg-gradient-to-br from-[#29ABE0]/10 to-[#115DA8]/10 rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-12 shadow-xl">
+        <div className="bg-[#F5F5F5] rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-12 shadow-xl">
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             <div className="space-y-4 md:space-y-6">
               <h3 className="text-2xl md:text-3xl font-light text-gray-800">
                 Localização e Horários
               </h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                Nosso consultório está localizado em uma região de fácil acesso,
-                com estacionamento disponível e próximo ao transporte público.
+                Nosso consultório está localizado em uma região de fácil acesso
+                e próximo ao transporte público.
               </p>
 
               <div className="space-y-3 md:space-y-4">
                 <div className="flex items-start gap-3 md:gap-4">
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#29ABE0]/20 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="text-[#29ABE0]" size={20} />
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#2e679a]/20 flex items-center justify-center flex-shrink-0">
+                    <MapPin className="text-[#2e679a]" size={20} />
                   </div>
                   <div>
                     <div className="text-sm md:text-base font-medium text-gray-800 mb-0.5 md:mb-1">Endereço</div>
@@ -79,8 +79,8 @@ export default function Office() {
                 </div>
 
                 <div className="flex items-start gap-3 md:gap-4">
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#29ABE0]/20 flex items-center justify-center flex-shrink-0">
-                    <Clock className="text-[#29ABE0]" size={20} />
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#2e679a]/20 flex items-center justify-center flex-shrink-0">
+                    <Clock className="text-[#2e679a]" size={20} />
                   </div>
                   <div>
                     <div className="text-sm md:text-base font-medium text-gray-800 mb-1.5 md:mb-2">Horário de Atendimento</div>

@@ -7,7 +7,7 @@ export default function About() {
   const doctorTitle = process.env.NEXT_PUBLIC_DOCTOR_TITLE || 'Especialista em Implantodontia';
 
   return (
-    <section id="sobre" className="py-12 md:py-20 lg:py-24 bg-gradient-to-br from-[#29ABE0]/10 to-[#115DA8]/10">
+    <section id="sobre" className="py-12 md:py-20 lg:py-24 bg-[#F5F5F5]">
         <div className="container mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           <div className="relative order-1 md:order-none">
@@ -18,7 +18,7 @@ export default function About() {
                 className="w-full h-full object-cover aspect-square"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-8 w-48 h-48 md:w-64 md:h-64 bg-[#29ABE0]/10 rounded-full -z-10"></div>
+            <div className="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-8 w-48 h-48 md:w-64 md:h-64 bg-[#2e679a]/10 rounded-full -z-10"></div>
           </div>
 
           <div className="space-y-6 md:space-y-8 order-2 md:order-none">
@@ -35,14 +35,14 @@ export default function About() {
               <h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.6)' }}>
                 {doctorName}
               </h2>
-              <h3 className="text-xl md:text-2xl text-[#115DA8] font-medium drop-shadow-md" style={{ textShadow: '1px 1px 3px rgba(255, 255, 255, 0.6)' }}>
+              <h3 className="text-xl md:text-2xl text-[#2e679a] font-medium drop-shadow-md" style={{ textShadow: '1px 1px 3px rgba(255, 255, 255, 0.6)' }}>
                 {doctorTitle}
               </h3>
 
               {/* Badge CRO */}
               <div className="flex justify-start mb-2 md:mb-3">
                 <div className="inline-flex items-center gap-1.5 md:gap-2 bg-white/90 backdrop-blur-sm px-2.5 py-1 md:px-3 rounded-full shadow-lg border border-white/50">
-                  <Award className="text-[#29ABE0]" size={14} />
+                  <Award className="text-[#2e679a]" size={14} />
                   <span className="text-xs font-medium text-gray-800">{cro}</span>
                 </div>
               </div>
@@ -60,7 +60,7 @@ export default function About() {
             <div className="space-y-3 md:space-y-4">
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <Award className="text-[#29ABE0]" size={20} />
+                  <Award className="text-[#2e679a]" size={20} />
                 </div>
                 <div>
                   <h4 className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 drop-shadow-sm" style={{ textShadow: '1px 1px 2px rgba(255, 255, 255, 0.5)' }}>
@@ -75,7 +75,7 @@ export default function About() {
 
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <Heart className="text-[#29ABE0]" size={20} />
+                  <Heart className="text-[#2e679a]" size={20} />
                 </div>
                 <div>
                   <h4 className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 drop-shadow-sm" style={{ textShadow: '1px 1px 2px rgba(255, 255, 255, 0.5)' }}>
@@ -90,7 +90,7 @@ export default function About() {
 
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
-                  <Shield className="text-[#29ABE0]" size={20} />
+                  <Shield className="text-[#2e679a]" size={20} />
                 </div>
                 <div>
                   <h4 className="text-sm md:text-base font-semibold text-gray-900 mb-0.5 md:mb-1 drop-shadow-sm" style={{ textShadow: '1px 1px 2px rgba(255, 255, 255, 0.5)' }}>

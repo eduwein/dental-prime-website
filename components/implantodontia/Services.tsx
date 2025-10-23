@@ -42,9 +42,9 @@ export default function Services() {
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-[#29ABE0]/10 rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+              className="bg-gradient-to-br from-gray-50 to-[#2e679a]/10 rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
             >
-              <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-gradient-to-br from-[#29ABE0] to-[#115DA8] flex items-center justify-center mb-4 md:mb-6">
+              <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-gradient-to-br from-[#2e679a] to-[#2e679a] flex items-center justify-center mb-4 md:mb-6">
                 <service.icon className="text-white" size={28} />
               </div>
               <h3 className="text-lg md:text-xl font-medium text-gray-800 mb-2 md:mb-3">
@@ -57,14 +57,14 @@ export default function Services() {
           ))}
         </div>
 
-        <div className="mt-8 md:mt-12 lg:mt-16 bg-gradient-to-br from-[#29ABE0]/10 to-[#115DA8]/10 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12 shadow-xl border-2 border-[#29ABE0]/20">
+        <div className="mt-8 md:mt-12 lg:mt-16 bg-[#F5F5F5] rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12 shadow-xl border-2 border-[#2e679a]/20">
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
             <div className="space-y-4 md:space-y-6">
               <div>
                 <h3 className="text-2xl md:text-3xl font-light text-gray-800 mb-2 md:mb-3">
                   Por que a Implantodontia é essencial?
                 </h3>
-                <p className="text-[#115DA8] font-medium text-base md:text-lg mb-4 md:mb-6">
+                <p className="text-[#2e679a] font-medium text-base md:text-lg mb-4 md:mb-6">
                   A solução definitiva para dentes perdidos
                 </p>
               </div>
@@ -78,9 +78,9 @@ export default function Services() {
 
                 {/* Badges/Benefits */}
                 <div className="grid grid-cols-1 gap-2.5 md:gap-3 py-3 md:py-4">
-                  <div className="flex items-start gap-2.5 md:gap-3 bg-white/80 rounded-lg md:rounded-xl p-3 md:p-4 shadow-sm border border-[#29ABE0]/20">
-                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#29ABE0]/20 flex items-center justify-center flex-shrink-0">
-                      <Shield className="text-[#29ABE0]" size={18} />
+                  <div className="flex items-start gap-2.5 md:gap-3 bg-white/80 rounded-lg md:rounded-xl p-3 md:p-4 shadow-sm border border-[#2e679a]/20">
+                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#2e679a]/20 flex items-center justify-center flex-shrink-0">
+                      <Shield className="text-[#2e679a]" size={18} />
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-800 text-xs md:text-sm mb-0.5 md:mb-1">Durabilidade Superior</h4>
@@ -90,9 +90,9 @@ export default function Services() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5 md:gap-3 bg-white/80 rounded-lg md:rounded-xl p-3 md:p-4 shadow-sm border border-[#29ABE0]/20">
-                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#29ABE0]/20 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle className="text-[#29ABE0]" size={18} />
+                  <div className="flex items-start gap-2.5 md:gap-3 bg-white/80 rounded-lg md:rounded-xl p-3 md:p-4 shadow-sm border border-[#2e679a]/20">
+                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#2e679a]/20 flex items-center justify-center flex-shrink-0">
+                      <CheckCircle className="text-[#2e679a]" size={18} />
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-800 text-xs md:text-sm mb-0.5 md:mb-1">Preserva Estrutura Óssea</h4>
@@ -102,9 +102,9 @@ export default function Services() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5 md:gap-3 bg-white/80 rounded-lg md:rounded-xl p-3 md:p-4 shadow-sm border border-[#29ABE0]/20">
-                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#29ABE0]/20 flex items-center justify-center flex-shrink-0">
-                      <Award className="text-[#29ABE0]" size={18} />
+                  <div className="flex items-start gap-2.5 md:gap-3 bg-white/80 rounded-lg md:rounded-xl p-3 md:p-4 shadow-sm border border-[#2e679a]/20">
+                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#2e679a]/20 flex items-center justify-center flex-shrink-0">
+                      <Award className="text-[#2e679a]" size={18} />
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-800 text-xs md:text-sm mb-0.5 md:mb-1">Conforto e Estética</h4>
@@ -115,9 +115,9 @@ export default function Services() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-r from-[#29ABE0]/10 to-[#115DA8]/10 rounded-lg md:rounded-xl p-3 md:p-4 border-l-4 border-[#29ABE0]">
+                <div className="bg-gradient-to-r from-[#2e679a]/10 to-[#2e679a]/10 rounded-lg md:rounded-xl p-3 md:p-4 border-l-4 border-[#2e679a]">
                   <p className="text-gray-800 text-xs md:text-sm leading-relaxed font-medium">
-                    <span className="text-[#115DA8] font-bold">💡 Importante:</span> Uma avaliação
+                    <span className="text-[#2e679a] font-bold">💡 Importante:</span> Uma avaliação
                     completa determina o melhor tipo de implante e tratamento para seu caso,
                     garantindo resultados duradouros e satisfatórios.
                   </p>
@@ -134,9 +134,9 @@ export default function Services() {
                 alt="Dr. Eduardo atendendo paciente"
                 className="w-full h-full object-cover aspect-[3/4] rounded-xl md:rounded-2xl shadow-xl"
               />
-              <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 bg-white rounded-xl md:rounded-2xl p-3 md:p-4 shadow-xl border-2 border-[#29ABE0]/20">
+              <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 bg-white rounded-xl md:rounded-2xl p-3 md:p-4 shadow-xl border-2 border-[#2e679a]/20">
                 <div className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold text-[#29ABE0]">15+</div>
+                  <div className="text-2xl md:text-3xl font-bold text-[#2e679a]">15+</div>
                   <div className="text-xs text-gray-600 font-medium">Anos de<br/>Experiência</div>
                 </div>
               </div>

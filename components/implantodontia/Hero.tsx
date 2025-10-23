@@ -5,6 +5,7 @@ import { Award, Shield, Clock, CheckCircle2 } from 'lucide-react';
 
 export default function Hero() {
   const cro = process.env.NEXT_PUBLIC_DOCTOR_CRO || 'CRO-RS 12345';
+  const doctorTitle = process.env.NEXT_PUBLIC_DOCTOR_TITLE || 'Especialista em Implantodontia';
 
   return (
     <section
@@ -18,16 +19,16 @@ export default function Hero() {
       }}
     >
       {/* Decorative elements */}
-      <div className="absolute top-20 right-10 w-48 h-48 md:w-72 md:h-72 bg-[#29ABE0]/20 rounded-full opacity-20 blur-3xl"></div>
-      <div className="absolute bottom-20 left-10 w-64 h-64 md:w-96 md:h-96 bg-[#115DA8]/20 rounded-full opacity-30 blur-3xl"></div>
+      <div className="absolute top-20 right-10 w-48 h-48 md:w-72 md:h-72 bg-[#2e679a]/20 rounded-full opacity-20 blur-3xl"></div>
+      <div className="absolute bottom-20 left-10 w-64 h-64 md:w-96 md:h-96 bg-[#2e679a]/20 rounded-full opacity-30 blur-3xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-30 py-8 md:py-4">
         <div className="max-w-4xl w-full text-left">
           {/* Badge */}
           <div className="flex justify-start mb-3 md:mb-4 lg:mb-5">
             <div className="inline-flex items-center gap-1.5 md:gap-2 bg-white backdrop-blur-sm px-2.5 py-1.5 md:px-3 rounded-full shadow-xl border border-gray-200">
-              <Award className="text-[#29ABE0]" size={14} />
-              <span className="text-xs font-medium text-gray-800">Especialista {cro}</span>
+              <Award className="text-[#2e679a]" size={14} />
+              <span className="text-xs font-medium text-gray-800">{doctorTitle} • {cro}</span>
             </div>
           </div>
 
@@ -35,7 +36,7 @@ export default function Hero() {
           <div className="space-y-3 md:space-y-4 mb-6 md:mb-8">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light text-gray-900 leading-tight" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.8), -1px -1px 2px rgba(255, 255, 255, 0.6)' }}>
               Recupere seu <span className="relative inline-block font-normal text-gray-900">
-                <span className="absolute left-0 -bottom-1 w-full h-1 bg-[#29ABE0] rounded-sm pointer-events-none" aria-hidden="true" />
+                <span className="absolute left-0 -bottom-1 w-full h-1 bg-[#2e679a] rounded-sm pointer-events-none" aria-hidden="true" />
                 sorriso
               </span>
               <br />
@@ -65,7 +66,7 @@ export default function Hero() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl">
             <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
-                <Clock className="text-[#29ABE0]" size={14} />
+                <Clock className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">15+</div>
               </div>
               <div className="text-xs text-gray-700 font-medium text-center">Anos</div>
@@ -73,7 +74,7 @@ export default function Hero() {
 
             <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
-                <CheckCircle2 className="text-[#29ABE0]" size={14} />
+                <CheckCircle2 className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">2K+</div>
               </div>
               <div className="text-xs text-gray-700 font-medium text-center">Pacientes</div>
@@ -81,7 +82,7 @@ export default function Hero() {
 
             <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
-                <Shield className="text-[#29ABE0]" size={14} />
+                <Shield className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">98%</div>
               </div>
               <div className="text-xs text-gray-700 font-medium text-center">Satisfação</div>
@@ -89,7 +90,7 @@ export default function Hero() {
 
             <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
-                <Award className="text-[#29ABE0]" size={14} />
+                <Award className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">CFO</div>
               </div>
               <div className="text-xs text-gray-700 font-medium text-center">Certificado</div>

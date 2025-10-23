@@ -8,8 +8,8 @@ export default function Footer() {
   const clinicName = process.env.NEXT_PUBLIC_CLINIC_NAME || 'Dr. Eduardo';
   const clinicEmail = process.env.NEXT_PUBLIC_CLINIC_EMAIL || 'contato@dreduardo.com.br';
   const clinicAddress = process.env.NEXT_PUBLIC_CLINIC_ADDRESS || 'Endereço não configurado';
-  const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || '';
-  const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || '';
+  const instagramUrl = process.env.NEXT_PUBLIC_DOCTOR_INSTAGRAM_URL || '';
+  const facebookUrl = process.env.NEXT_PUBLIC_DOCTOR_FACEBOOK_URL || '';
 
   // Formatar números de telefone para exibição
   const formatWhatsApp = (number: string) => {
@@ -46,7 +46,7 @@ export default function Footer() {
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-gray-700 hover:bg-[#29ABE0] flex items-center justify-center transition-all duration-300 hover:scale-110"
+                  className="w-10 h-10 rounded-full bg-gray-700 hover:bg-[#2e679a] flex items-center justify-center transition-all duration-300 hover:scale-110"
                   aria-label="Instagram"
                 >
                   <Instagram size={20} />
@@ -57,7 +57,7 @@ export default function Footer() {
                   href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-gray-700 hover:bg-[#29ABE0] flex items-center justify-center transition-all duration-300 hover:scale-110"
+                  className="w-10 h-10 rounded-full bg-gray-700 hover:bg-[#2e679a] flex items-center justify-center transition-all duration-300 hover:scale-110"
                   aria-label="Facebook"
                 >
                   <Facebook size={20} />
@@ -71,37 +71,37 @@ export default function Footer() {
             <div className="space-y-2">
               <button
                 onClick={() => scrollToSection('sobre')}
-                className="block text-left w-full text-gray-400 hover:text-[#29ABE0] transition-colors cursor-pointer"
+                className="block text-left w-full text-gray-400 hover:text-[#2e679a] transition-colors cursor-pointer"
               >
                 Sobre
               </button>
               <button
                 onClick={() => scrollToSection('servicos')}
-                className="block text-left w-full text-gray-400 hover:text-[#29ABE0] transition-colors cursor-pointer"
+                className="block text-left w-full text-gray-400 hover:text-[#2e679a] transition-colors cursor-pointer"
               >
                 Serviços
               </button>
               <button
                 onClick={() => scrollToSection('depoimentos')}
-                className="block text-left w-full text-gray-400 hover:text-[#29ABE0] transition-colors cursor-pointer"
+                className="block text-left w-full text-gray-400 hover:text-[#2e679a] transition-colors cursor-pointer"
               >
                 Depoimentos
               </button>
               <button
                 onClick={() => scrollToSection('faq')}
-                className="block text-left w-full text-gray-400 hover:text-[#29ABE0] transition-colors cursor-pointer"
+                className="block text-left w-full text-gray-400 hover:text-[#2e679a] transition-colors cursor-pointer"
               >
                 Perguntas Frequentes
               </button>
               <button
                 onClick={() => scrollToSection('consultorio')}
-                className="block text-left w-full text-gray-400 hover:text-[#29ABE0] transition-colors cursor-pointer"
+                className="block text-left w-full text-gray-400 hover:text-[#2e679a] transition-colors cursor-pointer"
               >
                 Consultório
               </button>
               <button
                 onClick={() => scrollToSection('contato')}
-                className="block text-left w-full text-gray-400 hover:text-[#29ABE0] transition-colors cursor-pointer"
+                className="block text-left w-full text-gray-400 hover:text-[#2e679a] transition-colors cursor-pointer"
               >
                 Contato
               </button>
@@ -127,7 +127,7 @@ export default function Footer() {
                 href="https://stormcore.com.br"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#29ABE0] hover:text-[#115DA8] transition-colors font-medium"
+                className="text-[#2e679a] hover:text-[#2e679a] transition-colors font-medium"
               >
                 StormCore
               </a>

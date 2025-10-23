@@ -86,11 +86,11 @@ export default function Navbar() {
               className={`transition-all duration-300 ${
                 activeSection === 'inicio'
                   ? isScrolled
-                    ? 'text-[#29ABE0] font-medium border-b-2 border-[#29ABE0] pb-1'
-                    : 'bg-white/95 backdrop-blur-sm text-[#29ABE0] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
+                    ? 'text-[#2e679a] font-medium border-b-2 border-[#2e679a] pb-1'
+                    : 'bg-white/95 backdrop-blur-sm text-[#2e679a] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
                   : isScrolled
-                    ? 'text-gray-600 hover:text-[#29ABE0]'
-                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#29ABE0] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
+                    ? 'text-gray-600 hover:text-[#2e679a]'
+                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#2e679a] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
               }`}
             >
               Início
@@ -100,11 +100,11 @@ export default function Navbar() {
               className={`transition-all duration-300 ${
                 activeSection === 'sobre'
                   ? isScrolled
-                    ? 'text-[#29ABE0] font-medium border-b-2 border-[#29ABE0] pb-1'
-                    : 'bg-white/95 backdrop-blur-sm text-[#29ABE0] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
+                    ? 'text-[#2e679a] font-medium border-b-2 border-[#2e679a] pb-1'
+                    : 'bg-white/95 backdrop-blur-sm text-[#2e679a] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
                   : isScrolled
-                    ? 'text-gray-600 hover:text-[#29ABE0]'
-                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#29ABE0] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
+                    ? 'text-gray-600 hover:text-[#2e679a]'
+                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#2e679a] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
               }`}
             >
               Sobre
@@ -114,11 +114,11 @@ export default function Navbar() {
               className={`transition-all duration-300 ${
                 activeSection === 'servicos'
                   ? isScrolled
-                    ? 'text-[#29ABE0] font-medium border-b-2 border-[#29ABE0] pb-1'
-                    : 'bg-white/95 backdrop-blur-sm text-[#29ABE0] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
+                    ? 'text-[#2e679a] font-medium border-b-2 border-[#2e679a] pb-1'
+                    : 'bg-white/95 backdrop-blur-sm text-[#2e679a] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
                   : isScrolled
-                    ? 'text-gray-600 hover:text-[#29ABE0]'
-                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#29ABE0] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
+                    ? 'text-gray-600 hover:text-[#2e679a]'
+                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#2e679a] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
               }`}
             >
               Serviços
@@ -128,11 +128,11 @@ export default function Navbar() {
               className={`transition-all duration-300 ${
                 activeSection === 'depoimentos'
                   ? isScrolled
-                    ? 'text-[#29ABE0] font-medium border-b-2 border-[#29ABE0] pb-1'
-                    : 'bg-white/95 backdrop-blur-sm text-[#29ABE0] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
+                    ? 'text-[#2e679a] font-medium border-b-2 border-[#2e679a] pb-1'
+                    : 'bg-white/95 backdrop-blur-sm text-[#2e679a] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
                   : isScrolled
-                    ? 'text-gray-600 hover:text-[#29ABE0]'
-                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#29ABE0] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
+                    ? 'text-gray-600 hover:text-[#2e679a]'
+                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#2e679a] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
               }`}
             >
               Depoimentos
@@ -142,11 +142,11 @@ export default function Navbar() {
               className={`transition-all duration-300 ${
                 activeSection === 'consultorio'
                   ? isScrolled
-                    ? 'text-[#29ABE0] font-medium border-b-2 border-[#29ABE0] pb-1'
-                    : 'bg-white/95 backdrop-blur-sm text-[#29ABE0] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
+                    ? 'text-[#2e679a] font-medium border-b-2 border-[#2e679a] pb-1'
+                    : 'bg-white/95 backdrop-blur-sm text-[#2e679a] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
                   : isScrolled
-                    ? 'text-gray-600 hover:text-[#29ABE0]'
-                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#29ABE0] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
+                    ? 'text-gray-600 hover:text-[#2e679a]'
+                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#2e679a] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
               }`}
             >
               Consultório
@@ -156,11 +156,11 @@ export default function Navbar() {
               className={`transition-all duration-300 ${
                 activeSection === 'faq'
                   ? isScrolled
-                    ? 'text-[#29ABE0] font-medium border-b-2 border-[#29ABE0] pb-1'
-                    : 'bg-white/95 backdrop-blur-sm text-[#29ABE0] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
+                    ? 'text-[#2e679a] font-medium border-b-2 border-[#2e679a] pb-1'
+                    : 'bg-white/95 backdrop-blur-sm text-[#2e679a] font-medium px-4 py-2 rounded-full shadow-md border border-white/50'
                   : isScrolled
-                    ? 'text-gray-600 hover:text-[#29ABE0]'
-                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#29ABE0] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
+                    ? 'text-gray-600 hover:text-[#2e679a]'
+                    : 'bg-white/90 backdrop-blur-sm text-gray-800 hover:text-[#2e679a] hover:bg-white px-4 py-2 rounded-full shadow-md font-medium border border-white/50'
               }`}
             >
               FAQ
@@ -184,8 +184,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('inicio')}
               className={`block w-full text-left transition-colors py-2 ${
                 activeSection === 'inicio'
-                  ? 'text-[#29ABE0] font-medium'
-                  : 'text-gray-600 hover:text-[#29ABE0]'
+                  ? 'text-[#2e679a] font-medium'
+                  : 'text-gray-600 hover:text-[#2e679a]'
               }`}
             >
               Início
@@ -194,8 +194,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('sobre')}
               className={`block w-full text-left transition-colors py-2 ${
                 activeSection === 'sobre'
-                  ? 'text-[#29ABE0] font-medium'
-                  : 'text-gray-600 hover:text-[#29ABE0]'
+                  ? 'text-[#2e679a] font-medium'
+                  : 'text-gray-600 hover:text-[#2e679a]'
               }`}
             >
               Sobre
@@ -204,8 +204,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('servicos')}
               className={`block w-full text-left transition-colors py-2 ${
                 activeSection === 'servicos'
-                  ? 'text-[#29ABE0] font-medium'
-                  : 'text-gray-600 hover:text-[#29ABE0]'
+                  ? 'text-[#2e679a] font-medium'
+                  : 'text-gray-600 hover:text-[#2e679a]'
               }`}
             >
               Serviços
@@ -214,8 +214,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('depoimentos')}
               className={`block w-full text-left transition-colors py-2 ${
                 activeSection === 'depoimentos'
-                  ? 'text-[#29ABE0] font-medium'
-                  : 'text-gray-600 hover:text-[#29ABE0]'
+                  ? 'text-[#2e679a] font-medium'
+                  : 'text-gray-600 hover:text-[#2e679a]'
               }`}
             >
               Depoimentos
@@ -224,8 +224,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('consultorio')}
               className={`block w-full text-left transition-colors py-2 ${
                 activeSection === 'consultorio'
-                  ? 'text-[#29ABE0] font-medium'
-                  : 'text-gray-600 hover:text-[#29ABE0]'
+                  ? 'text-[#2e679a] font-medium'
+                  : 'text-gray-600 hover:text-[#2e679a]'
               }`}
             >
               Consultório
@@ -234,8 +234,8 @@ export default function Navbar() {
               onClick={() => scrollToSection('faq')}
               className={`block w-full text-left transition-colors py-2 ${
                 activeSection === 'faq'
-                  ? 'text-[#29ABE0] font-medium'
-                  : 'text-gray-600 hover:text-[#29ABE0]'
+                  ? 'text-[#2e679a] font-medium'
+                  : 'text-gray-600 hover:text-[#2e679a]'
               }`}
             >
               FAQ

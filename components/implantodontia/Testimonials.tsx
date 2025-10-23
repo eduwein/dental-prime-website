@@ -87,7 +87,7 @@ export default function Testimonials() {
 	);
 
 	return (
-		<section id="depoimentos" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24 bg-gradient-to-br from-[#29ABE0]/10 to-[#115DA8]/10">
+		<section id="depoimentos" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24 bg-[#F5F5F5]">
 				<div className="container mx-auto px-4 sm:px-6">
 					<div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
 						<h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.8)' }}>
@@ -110,7 +110,7 @@ export default function Testimonials() {
 										{[...Array(testimonial.rating)].map((_, i) => (
 											<Star
 												key={i}
-												className="text-[#29ABE0] fill-[#29ABE0]"
+												className="text-[#2e679a] fill-[#2e679a]"
 												size={16}
 											/>
 										))}
@@ -132,7 +132,7 @@ export default function Testimonials() {
 								className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm flex items-center justify-center transition-all border border-white/50 hover:scale-110 shadow-lg"
 								aria-label="Depoimento anterior"
 							>
-								<ChevronLeft className="text-[#29ABE0]" size={20} />
+								<ChevronLeft className="text-[#2e679a]" size={20} />
 							</button>
 
 							{/* Dots Indicator */}
@@ -156,7 +156,7 @@ export default function Testimonials() {
 								className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm flex items-center justify-center transition-all border border-white/50 hover:scale-110 shadow-lg"
 								aria-label="Próximo depoimento"
 							>
-								<ChevronRight className="text-[#29ABE0]" size={20} />
+								<ChevronRight className="text-[#2e679a]" size={20} />
 							</button>
 						</div>
 					</div>

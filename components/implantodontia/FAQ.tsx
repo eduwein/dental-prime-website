@@ -59,7 +59,7 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24 bg-gradient-to-br from-[#29ABE0]/10 to-[#115DA8]/10">
+    <section id="faq" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24 bg-[#F5F5F5]">
         <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
           <h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.8)' }}>
@@ -83,11 +83,11 @@ export default function FAQ() {
                 <span className="text-base md:text-lg font-medium text-gray-800 pr-4 md:pr-8">
                   {faq.question}
                 </span>
-                <div className="flex-shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full bg-[#29ABE0]/20 flex items-center justify-center">
+                <div className="flex-shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-full bg-[#2e679a]/20 flex items-center justify-center">
                   {openIndex === index ? (
-                    <Minus className="text-[#29ABE0]" size={18} />
+                    <Minus className="text-[#2e679a]" size={18} />
                   ) : (
-                    <Plus className="text-[#29ABE0]" size={18} />
+                    <Plus className="text-[#2e679a]" size={18} />
                   )}
                 </div>
               </button>
