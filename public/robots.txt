@@ -1,0 +1,12 @@
+# robots.txt para Dental Prime
+User-agent: *
+Allow: /
+
+# Páginas principais
+Allow: /implantodontia
+Allow: /invisalign
+Allow: /endodontia
+Allow: /periodontia
+
+# Sitemap
+Sitemap: https://www.dentalprime.com.br/sitemap.xml
