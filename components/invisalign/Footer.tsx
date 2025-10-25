@@ -41,11 +41,11 @@ const Footer = () => {
   };
 
   const getInstagramUrl = () => {
-    return process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/';
+    return process.env.NEXT_PUBLIC_DOCTOR_INSTAGRAM_URL || 'https://www.instagram.com/';
   };
 
   const getFacebookUrl = () => {
-    return process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/';
+    return process.env.NEXT_PUBLIC_DOCTOR_FACEBOOK_URL || 'https://www.facebook.com/';
   };
 
   const scrollToSection = (sectionId: string) => {

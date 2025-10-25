@@ -89,7 +89,7 @@ const Testimonials = () => {
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Olá! Quero ser o próximo a sorrir com confiança! Gostaria de agendar uma consulta.");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta de implantodontia com Dr. Eduardo Weingaertner.");
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 

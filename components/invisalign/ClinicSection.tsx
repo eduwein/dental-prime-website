@@ -191,7 +191,7 @@ const ClinicSection = () => {
                 <Shield className="w-7 h-7 text-white" />
               </div>
               <h3 className="text-lg font-bold text-gray-800 mb-2">Segurança</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">Protocolos rigorosos de higienização e equipamentos esterilizados.</p>
+              <p className="text-gray-600 text-sm leading-relaxed">Protocolos rigorosos de higienização e esterilização.</p>
             </div>
 
             <div className={`group bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl border border-gray-100 hover:border-[#29ABE0]/30 transition-all duration-1000 transform hover:-translate-y-2 ${

@@ -13,7 +13,7 @@ export default function About() {
           <div className="relative order-1 md:order-none">
             <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl">
               <img
-                src="/invisalign/dr eduardo.png"
+                src="/dr eduardo.jpg"
                 alt="Dr. Eduardo - Especialista em Implantodontia"
                 className="w-full h-full object-cover aspect-square"
               />

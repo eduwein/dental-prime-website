@@ -17,7 +17,7 @@ export default function Contact() {
   const sundayHours = process.env.NEXT_PUBLIC_SUNDAY_HOURS || 'Fechado';
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent(`Olá! Gostaria de agendar uma consulta com ${clinicName}.`);
+    const message = encodeURIComponent('Olá! Gostaria de agendar uma consulta de Periodontia com a Dra Vanessa');
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
   };
 

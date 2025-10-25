@@ -6,64 +6,64 @@ import WhatsAppCTA from './WhatsAppCTA';
 
 const testimonials = [
 	{
-		name: 'Lauri C.',
+		name: 'Lauri Corrêa',
 		text: 'Excelentes profissionais, tanto o Dr. Eduardo quanto a Dr. Vanessa. Muito obrigado pelo carinho e dedicação por me devolverem a vontade de sorrir. Há muito obrigado para a Bianca também. Todos profissionais excelentes.',
 		rating: 5,
+		date: 'Avaliação verificada'
+	},
+	{
+		name: 'Luiz Fernando Alves',
+		text: 'Tem muito bom atendimento e presta um ótimo serviço. Recomendo a todos.',
+		rating: 5,
+		date: 'Avaliação verificada'
 	},
 	{
 		name: 'Luciana Dumcke',
 		text: 'Profissionalismo e carinho com o paciente. Grata por tudo que tem feito por mim e por minha família!',
 		rating: 5,
+		date: 'Avaliação verificada'
 	},
 	{
-		name: 'Sil Mazzurana',
+		name: 'Maria Ines Wolf',
+		text: 'Foi maravilhoso o resultado. Dr Eduardo, um amor de pessoa, foi responsável por me trazer de volta a vontade de sorrir sem medo e vergonha.',
+		rating: 5,
+		date: 'Avaliação verificada'
+	},
+	{
+		name: 'Anderson Lacerda (Dj Lacerda)',
+		text: 'Ambiente top, climatizado, atendimento excelente e profissionais experientes.',
+		rating: 5,
+		date: 'Avaliação verificada'
+	},
+	{
+		name: 'Denise Weingaertner',
+		text: 'Excelentes profissionais. Qualificados e atenciosos. Super recomendo.',
+		rating: 5,
+		date: 'Avaliação verificada'
+	},
+	{
+		name: 'Eric Kessler',
+		text: 'Atendimento EXCEPCIONAL, muito conhecimento e profissionalismo. Fiz extensos tratamentos dentários e me deixaram ainda mais lindo. Parabéns.',
+		rating: 5,
+		date: 'Avaliação verificada'
+	},
+	{
+		name: 'Studio Joias by Sil Mazzurana',
 		text: 'Amo muito ir no consultório, mãos de fadas que a Dra Vanessa tem, me deixa tranquila e cuida de todos da minha família.',
 		rating: 5,
+		date: 'Avaliação verificada'
 	},
 	{
 		name: 'Neli Silva',
-		text: 'Muito obrigado pelo bom atendimento, muito eficiente e muito humano, adorei já indiquei para amigos e familiares. 🤩🤩🤩.',
+		text: 'Muito obrigado pelo bom atendimento, muito eficiente e muito humano, adorei já indiquei para amigos e familiares. 🤩🤩🤩',
 		rating: 5,
+		date: 'Avaliação verificada'
 	},
 	{
-		name: 'Rochele S.',
+		name: 'Rochele da Silva Santaiana',
 		text: 'Poderia dizer que é 10 estrelas. Tratamento sério, responsável e muito humano, confio e recomendo.',
 		rating: 5,
-	},
-	{
-		name: 'Thaís Francis',
-		text: 'Atendimento maravilhoso desde a recepcionista até aos dentistas...Todos muito carinhosos, educados e prontos em tirar qualquer dúvida. A Dra. Vanessa e o Dr. Eduardo são muito queridos e ótimos profissionais. Estou fazendo um tratamento ortodôntico e super recomendo a Clínica Dental Prime!',
-		rating: 5,
-	},
-	{
-		name: 'Gisa Oliveira',
-		text: 'Um atendimento maravilhoso desde a recepção até o dentista todos super atenciosos. Serviço de qualidade. Eu super recomendo',
-		rating: 5,
-	},
-	{
-		name: 'Letícia Heldt Silveira',
-		text: 'Os profissionais Eduardo e Vanessa são realmente incríveis, bem como sua equipe. Atuam com maestria! Sou paciente há 10 anos e sempre fui muito bem atendida e o trabalho realizado com profissionalismo, cuidado e carinho. Parabéns e muito sucesso sempre! Vocês merecem!!',
-		rating: 5,
-	},
-	{
-		name: 'Rafael C.',
-		text: 'Muito bom. Pessoas muito educadas e fazem seu trabalho com maestria. Recomendo muito!!!',
-		rating: 5,
-	},
-	{
-		name: 'Maurício P.',
-		text: 'Quero registrar o meu agradecimento à equipe da Dental Prime. Ao longo dos anos, sempre fui atendido com atenção, carinho, e, sobretudo, com muita competência. Certamente, é uma das melhores clínicas da Região Metropolitana de Porto Alegre. Recomendo sem ressalvas.',
-		rating: 5,
-	},
-	{
-		name: 'Vinícius',
-		text: 'Ao decorrer do tempo em que estou fazendo tratamento, pude ver o quanto estou cada vez mais sendo bem atendido e tratado lá! Parabéns pessoal, sucesso sempre!!',
-		rating: 5,
-	},
-	{
-		name: 'Valéria C.',
-		text: 'Competência, honestidade, carinho, são algumas das qualidades dos profissionais da Dental Prime (Drs. Eduardo e Vanessa). Tive um acolhimento que nunca tive em outro consultório dentário. Gostaria muito de agradecer por terem me trazido de volta meu sorriso. Recomendo, NOTA 1.000!!',
-		rating: 5,
+		date: 'Avaliação verificada'
 	},
 ];
 
@@ -116,10 +116,15 @@ export default function Testimonials() {
 										))}
 									</div>
 									<p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4 md:mb-6 font-medium">
-										{testimonial.text}
+										&quot;{testimonial.text}&quot;
 									</p>
-									<div className="text-sm md:text-base font-semibold text-gray-900">
-										{testimonial.name}
+									<div>
+										<div className="text-sm md:text-base font-semibold text-gray-900">
+											{testimonial.name}
+										</div>
+										<p className="text-xs md:text-sm text-gray-600 mt-1">
+											{testimonial.date}
+										</p>
 									</div>
 								</div>
 							))}

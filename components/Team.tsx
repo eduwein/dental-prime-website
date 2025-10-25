@@ -16,14 +16,14 @@ const Team = () => {
       name: "Dra. Vanessa",
       specialty: "Cirurgiã-Dentista",
       image: "/assets/Vanessa3.jpg",
-      description: "Especialista em Ortodontia e Harmonização Orofacial"
+      description: "Especialista em Periodontia, Endodontia e Harmonização Orofacial"
     }
   ];
 
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta com os especialistas.");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta de implantodontia com Dr. Eduardo Weingaertner.");
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 

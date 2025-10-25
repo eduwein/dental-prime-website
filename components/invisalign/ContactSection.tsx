@@ -121,8 +121,7 @@ const ContactSection = () => {
   };
 
   const getMapEmbedUrl = () => {
-    // Para São Leopoldo/RS - coordenadas aproximadas
-    const defaultUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3447.2!2d-51.14!3d-29.76!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDQ1JzM2LjAiUyA1McKwMDgnMjQuMCJX!5e0!3m2!1spt!2sbr!4v1635789012345!5m2!1spt!2sbr";
+    const defaultUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3470.5558762287!2d-51.15107!3d-29.759722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951944a71c4c0c4f%3A0x47dfb72f4e11d379!2sR.%20Pres.%20Roosevelt%2C%20811%20-%20Centro%2C%20S%C3%A3o%20Leopoldo%20-%20RS%2C%2093010-250!5e0!3m2!1spt-BR!2sbr!4v1729787654321!5m2!1spt-BR!2sbr";
     return process.env.NEXT_PUBLIC_MAP_EMBED_URL || defaultUrl;
   };
 

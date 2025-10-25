@@ -6,7 +6,7 @@ const FloatingWhatsApp = () => {
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
   
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Olá! Vim do site e gostaria de saber mais sobre os tratamentos.");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta de implantodontia com Dr. Eduardo Weingaertner.");
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 

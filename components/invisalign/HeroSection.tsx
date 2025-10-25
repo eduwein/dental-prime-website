@@ -78,7 +78,7 @@ const HeroSection = () => {
           {/* Subtitle - Mobile Optimized */}
           <div className={`space-y-1.5 sm:space-y-2 md:space-y-3 px-1 sm:px-2 md:px-0 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '300ms' }}>
             <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl text-white font-bold leading-snug">
-              {process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo'} - {process.env.NEXT_PUBLIC_DOCTOR_TITLE || 'Especialista em Ortodontia'}
+              {process.env.NEXT_PUBLIC_DOCTOR_NAME || 'Dr. Eduardo'} - {process.env.NEXT_PUBLIC_DOCTOR_ORTHODONTICS_TITLE || 'Especialista em Ortodontia'}
             </h2>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-2 md:space-x-3">
               <div className="flex space-x-0.5 sm:space-x-1">

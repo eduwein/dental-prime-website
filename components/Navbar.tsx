@@ -43,7 +43,7 @@ const Navbar = () => {
 
   const handleWhatsAppClick = () => {
     setIsMobileOpen(false);
-    const message = encodeURIComponent("Olá! Vim do site e gostaria de agendar uma consulta.");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta de implantodontia com Dr. Eduardo Weingaertner.");
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 

@@ -17,6 +17,7 @@ const Location = () => {
   const businessDays = process.env.NEXT_PUBLIC_BUSINESS_DAYS || 'Segunda à Sexta';
   const saturdayHours = process.env.NEXT_PUBLIC_SATURDAY_HOURS || 'Fechado';
   const mapEmbedUrl = process.env.NEXT_PUBLIC_MAP_EMBED_URL || '';
+  const googleMapsLink = process.env.NEXT_PUBLIC_GOOGLE_MAPS_LINK || 'https://www.google.com/maps';
 
   const handleWhatsAppClick = () => {
     const message = encodeURIComponent("Olá! Gostaria de mais informações sobre a clínica.");
@@ -24,7 +25,7 @@ const Location = () => {
   };
 
   const handleMapsClick = () => {
-    window.open("https://maps.google.com", "_blank");
+    window.open(googleMapsLink, "_blank");
   };
 
   return (

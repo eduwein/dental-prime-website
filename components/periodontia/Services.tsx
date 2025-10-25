@@ -15,7 +15,7 @@ const services = [
   {
     icon: Scissors,
     title: 'Cirurgia Plástica Periodontal',
-    description: 'Correção de recessões gengivais e aumento de coroa clínica para um sorriso equilibrado.',
+    description: 'Aumento de coroa clínica com finalidade estética e funcional.',
   },
   {
     icon: Smile,

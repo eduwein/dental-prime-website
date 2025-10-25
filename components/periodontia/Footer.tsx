@@ -8,7 +8,7 @@ export default function Footer() {
   const clinicName = process.env.NEXT_PUBLIC_CLINIC_NAME || 'Dra Vanessa';
   const clinicEmail = process.env.NEXT_PUBLIC_CLINIC_EMAIL || 'contato@dravanessa.com.br';
   const clinicAddress = process.env.NEXT_PUBLIC_CLINIC_ADDRESS || 'Endereço não configurado';
-  const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || '';
+  const instagramUrl = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_INSTAGRAM_URL || '';
   const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || '';
 
   // Formatar números de telefone para exibição
@@ -121,6 +121,13 @@ export default function Footer() {
         <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
           <div className="flex flex-col items-center gap-2">
             <p>2025 {clinicName} - Todos os direitos reservados</p>
+            <div className="flex items-center text-sm">
+              <span>Feito com</span>
+              <svg className="w-4 h-4 text-red-500 mx-1 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+              </svg>
+              <span>para transformar sorrisos</span>
+            </div>
             <p className="text-sm">
               Designed by{' '}
               <a 

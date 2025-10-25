@@ -42,8 +42,7 @@ export default function FloatingContact() {
 
   const handleClick = () => {
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
-    const clinicName = process.env.NEXT_PUBLIC_CLINIC_NAME || 'Dra Vanessa';
-    const message = encodeURIComponent(`Olá! Gostaria de agendar uma consulta com ${clinicName}.`);
+    const message = encodeURIComponent('Olá! Gostaria de agendar uma consulta de Periodontia com a Dra Vanessa');
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
   };
 

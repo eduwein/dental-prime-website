@@ -11,7 +11,7 @@ const Footer = () => {
   const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com';
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta na Dental Prime.");
+    const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta de implantodontia com Dr. Eduardo Weingaertner.");
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
@@ -152,10 +152,16 @@ const Footer = () => {
         </div>
         
         {/* Copyright */}
-        <div className="text-center text-primary-foreground/60 text-xs sm:text-sm w-full">
+        <div className="text-center text-primary-foreground/60 text-xs sm:text-sm w-full space-y-2">
           <p>© {new Date().getFullYear()} Dental Prime. Todos os direitos reservados.</p>
-          <p className="mt-1 sm:mt-2">CRO/SP 12345 - CNPJ: 00.000.000/0001-00</p>
-          <p className="mt-3 sm:mt-4">
+          <div className="flex items-center justify-center text-xs sm:text-sm">
+            <span>Feito com</span>
+            <svg className="w-4 h-4 text-red-500 mx-1 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+            </svg>
+            <span>para transformar sorrisos</span>
+          </div>
+          <p>
             <a 
               href="https://stormcore.com.br" 
               target="_blank" 
