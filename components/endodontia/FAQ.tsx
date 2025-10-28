@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 const faqs = [
   {
@@ -53,6 +54,8 @@ const faqs = [
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: faqsRef, isVisible: faqsVisible } = useScrollAnimation({ threshold: 0.1 });
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -61,7 +64,10 @@ export default function FAQ() {
   return (
     <section id="faq" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24" style={{ backgroundColor: '#e3d0c9' }}>
         <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
+        <div 
+          ref={headerRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 ${headerVisible ? 'scroll-visible' : 'scroll-hidden'}`}
+        >
           <h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.8)' }}>
             Perguntas Frequentes
           </h2>
@@ -70,11 +76,14 @@ export default function FAQ() {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-3 md:space-y-4">
+        <div 
+          ref={faqsRef as React.RefObject<HTMLDivElement>}
+          className={`max-w-3xl mx-auto space-y-3 md:space-y-4 ${faqsVisible ? 'stagger-children' : ''}`}
+        >
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all border border-white/30"
+              className={`bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl border border-white/30 ${faqsVisible ? 'scroll-visible' : 'scroll-hidden'}`}
             >
               <button
                 onClick={() => toggleFAQ(index)}

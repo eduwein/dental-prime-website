@@ -2,8 +2,12 @@
 
 import WhatsAppCTA from './WhatsAppCTA';
 import { Award, Shield, Clock, CheckCircle2 } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 export default function Hero() {
+  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: statsRef, isVisible: statsVisible } = useScrollAnimation({ threshold: 0.1 });
+
   const cro = process.env.NEXT_PUBLIC_DOCTOR_CRO || 'CRO-RS 12345';
   const doctorTitle = process.env.NEXT_PUBLIC_DOCTOR_TITLE || 'Especialista em Implantodontia';
 
@@ -23,7 +27,10 @@ export default function Hero() {
       <div className="absolute bottom-20 left-10 w-64 h-64 md:w-96 md:h-96 bg-[#2e679a]/20 rounded-full opacity-30 blur-3xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-30 py-8 md:py-4">
-        <div className="max-w-4xl w-full text-left">
+        <div 
+          ref={contentRef as React.RefObject<HTMLDivElement>}
+          className={`max-w-4xl w-full text-left ${contentVisible ? 'scroll-visible' : 'scroll-hidden'}`}
+        >
           {/* Badge */}
           <div className="flex justify-start mb-3 md:mb-4 lg:mb-5">
             <div className="inline-flex items-center gap-1.5 md:gap-2 bg-white backdrop-blur-sm px-2.5 py-1.5 md:px-3 rounded-full shadow-xl border border-gray-200">
@@ -63,8 +70,11 @@ export default function Hero() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl">
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+          <div 
+            ref={statsRef as React.RefObject<HTMLDivElement>}
+            className={`grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl ${statsVisible ? 'stagger-children' : ''}`}
+          >
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Clock className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">15+</div>
@@ -72,7 +82,7 @@ export default function Hero() {
               <div className="text-xs text-gray-700 font-medium text-center">Anos</div>
             </div>
 
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <CheckCircle2 className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">2K+</div>
@@ -80,7 +90,7 @@ export default function Hero() {
               <div className="text-xs text-gray-700 font-medium text-center">Pacientes</div>
             </div>
 
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Shield className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">98%</div>
@@ -88,7 +98,7 @@ export default function Hero() {
               <div className="text-xs text-gray-700 font-medium text-center">Satisfação</div>
             </div>
 
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Award className="text-[#2e679a]" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">CFO</div>

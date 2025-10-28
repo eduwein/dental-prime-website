@@ -103,15 +103,13 @@ const Gallery = () => {
           {/* Thumbnails Grid */}
           <div 
             ref={gridRef as React.RefObject<HTMLDivElement>}
-            className={`grid grid-cols-2 gap-1.5 md:gap-4 w-40 md:w-full md:max-w-4xl md:grid-cols-4 stagger-children transition-all duration-700 ease-out ${
-              gridVisible ? 'scroll-visible' : 'scroll-hidden'
-            }`}
+            className={`grid grid-cols-2 gap-1.5 md:gap-4 w-40 md:w-full md:max-w-4xl md:grid-cols-4 ${gridVisible ? 'stagger-children' : ''}`}
           >
             {images.map((image, index) => (
               <button
                 key={index}
                 onClick={() => openModal(index)}
-                className="group relative aspect-square rounded-md md:rounded-xl overflow-hidden border-2 md:border-4 border-white/20 hover:border-white transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl"
+                className={`group relative aspect-square rounded-md md:rounded-xl overflow-hidden border-2 md:border-4 border-white/20 hover:border-white transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl ${gridVisible ? 'scroll-visible' : 'scroll-hidden'}`}
               >
                 <Image
                   src={image.src}

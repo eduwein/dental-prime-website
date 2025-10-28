@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-30 py-8 md:py-4">
         <div 
           ref={contentRef as React.RefObject<HTMLDivElement>}
-          className={`max-w-4xl w-full text-left transition-all duration-700 ease-out ${
+          className={`max-w-4xl w-full text-left ${
             isVisible ? 'scroll-visible' : 'scroll-hidden'
           }`}
         >
@@ -72,11 +72,11 @@ export default function Hero() {
           {/* Trust Indicators */}
           <div 
             ref={statsRef as React.RefObject<HTMLDivElement>}
-            className={`grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl stagger-children transition-all duration-700 ease-out ${
-              statsVisible ? 'scroll-visible' : 'scroll-hidden'
+            className={`grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl ${
+              statsVisible ? 'stagger-children' : ''
             }`}
           >
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Clock className="text-peach-500" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">15+</div>
@@ -84,7 +84,7 @@ export default function Hero() {
               <div className="text-xs text-gray-700 font-medium text-center">Anos</div>
             </div>
             
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <CheckCircle2 className="text-peach-500" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">2K+</div>
@@ -92,7 +92,7 @@ export default function Hero() {
               <div className="text-xs text-gray-700 font-medium text-center">Pacientes</div>
             </div>
             
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Shield className="text-peach-500" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">98%</div>
@@ -100,7 +100,7 @@ export default function Hero() {
               <div className="text-xs text-gray-700 font-medium text-center">Satisfação</div>
             </div>
             
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
+            <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg ${statsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Award className="text-peach-500" size={14} />
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">CFO</div>

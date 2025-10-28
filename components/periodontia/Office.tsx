@@ -36,7 +36,7 @@ export default function Office() {
       <div className="container mx-auto px-4 sm:px-6">
         <div 
           ref={headerRef as React.RefObject<HTMLDivElement>}
-          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 transition-all duration-700 ease-out ${
+          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 ${
             headerVisible ? 'scroll-visible' : 'scroll-hidden'
           }`}
         >
@@ -50,14 +50,14 @@ export default function Office() {
 
         <div 
           ref={imagesRef as React.RefObject<HTMLDivElement>}
-          className={`grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 mb-8 md:mb-10 lg:mb-12 stagger-children transition-all duration-700 ease-out ${
-            imagesVisible ? 'scroll-visible' : 'scroll-hidden'
+          className={`grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 mb-8 md:mb-10 lg:mb-12 ${
+            imagesVisible ? 'stagger-children' : ''
           }`}
         >
           {officeImages.map((image, index) => (
             <div
               key={index}
-              className="group relative rounded-xl md:rounded-2xl overflow-hidden shadow-xl aspect-[4/3]"
+              className={`group relative rounded-xl md:rounded-2xl overflow-hidden shadow-xl aspect-[4/3] ${imagesVisible ? 'scroll-visible' : 'scroll-hidden'}`}
             >
               <img
                 src={image.src}
@@ -70,7 +70,7 @@ export default function Office() {
 
         <div 
           ref={infoRef as React.RefObject<HTMLDivElement>}
-          className={`bg-gradient-to-br from-peach-50 to-gray-50 rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-12 shadow-xl transition-all duration-700 ease-out ${
+          className={`bg-gradient-to-br from-peach-50 to-gray-50 rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-12 shadow-xl ${
             infoVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
           }`}
         >

@@ -63,15 +63,13 @@ const FAQ = () => {
           ref={accordionRef as React.RefObject<HTMLDivElement>}
           type="single" 
           collapsible 
-          className={`space-y-3 sm:space-y-4 mb-8 sm:mb-10 md:mb-12 w-full stagger-children transition-all duration-700 ease-out ${
-            accordionVisible ? 'scroll-visible' : 'scroll-hidden'
-          }`}
+          className={`space-y-3 sm:space-y-4 mb-8 sm:mb-10 md:mb-12 w-full ${accordionVisible ? 'stagger-children' : ''}`}
         >
           {faqs.map((faq, index) => (
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="border border-border rounded-lg px-3 sm:px-4 md:px-6 w-full"
+              className={`border border-border rounded-lg px-3 sm:px-4 md:px-6 w-full transition-all duration-700 ease-out ${accordionVisible ? 'scroll-visible' : 'scroll-hidden'}`}
             >
               <AccordionTrigger className="text-left font-semibold text-foreground hover:text-secondary transition-colors text-sm sm:text-base py-3 sm:py-4">
                 {faq.question}

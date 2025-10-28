@@ -2,6 +2,7 @@
 
 import { MapPin, Clock } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 const officeImages = [
   {
@@ -17,6 +18,10 @@ const officeImages = [
 ];
 
 export default function Office() {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: imagesRef, isVisible: imagesVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: infoRef, isVisible: infoVisible } = useScrollAnimation({ threshold: 0.1 });
+
   const clinicAddress = process.env.NEXT_PUBLIC_CLINIC_ADDRESS || 'Endereço não configurado';
   const businessDays = process.env.NEXT_PUBLIC_BUSINESS_DAYS || 'Segunda à Sexta';
   const morningStart = process.env.NEXT_PUBLIC_MORNING_START || '08:30';
@@ -30,7 +35,10 @@ export default function Office() {
   return (
     <section id="consultorio" className="py-12 md:py-20 lg:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
+        <div 
+          ref={headerRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 ${headerVisible ? 'scroll-visible' : 'scroll-hidden'}`}
+        >
           <h2 className="text-3xl md:text-4xl font-light text-gray-800">
             Nosso Consultório
           </h2>
@@ -39,11 +47,14 @@ export default function Office() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 mb-8 md:mb-10 lg:mb-12">
+        <div 
+          ref={imagesRef as React.RefObject<HTMLDivElement>}
+          className={`grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 mb-8 md:mb-10 lg:mb-12 ${imagesVisible ? 'stagger-children' : ''}`}
+        >
           {officeImages.map((image, index) => (
             <div
               key={index}
-              className="group relative rounded-xl md:rounded-2xl overflow-hidden shadow-xl aspect-[4/3]"
+              className={`group relative rounded-xl md:rounded-2xl overflow-hidden shadow-xl aspect-[4/3] ${imagesVisible ? 'scroll-visible' : 'scroll-hidden'}`}
             >
               <img
                 src={image.src}
@@ -54,7 +65,10 @@ export default function Office() {
           ))}
         </div>
 
-        <div className="bg-[#F5F5F5] rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-12 shadow-xl">
+        <div 
+          ref={infoRef as React.RefObject<HTMLDivElement>}
+          className={`bg-[#F5F5F5] rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-12 shadow-xl ${infoVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'}`}
+        >
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             <div className="space-y-4 md:space-y-6">
               <h3 className="text-2xl md:text-3xl font-light text-gray-800">

@@ -18,7 +18,7 @@ export default function About() {
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           <div 
             ref={imageRef as React.RefObject<HTMLDivElement>}
-            className={`relative order-1 md:order-none transition-all duration-700 ease-out ${
+            className={`relative order-1 md:order-none ${
               imageVisible ? 'scroll-visible scroll-slide-left' : 'scroll-hidden'
             }`}
           >
@@ -34,7 +34,7 @@ export default function About() {
 
           <div 
             ref={contentRef as React.RefObject<HTMLDivElement>}
-            className={`space-y-6 md:space-y-8 order-2 md:order-none transition-all duration-700 ease-out ${
+            className={`space-y-6 md:space-y-8 order-2 md:order-none ${
               contentVisible ? 'scroll-visible' : 'scroll-hidden'
             }`}
           >
@@ -75,11 +75,11 @@ export default function About() {
 
             <div 
               ref={featuresRef as React.RefObject<HTMLDivElement>}
-              className={`space-y-3 md:space-y-4 stagger-children transition-all duration-700 ease-out ${
-                featuresVisible ? 'scroll-visible' : 'scroll-hidden'
+              className={`space-y-3 md:space-y-4 ${
+                featuresVisible ? 'stagger-children' : ''
               }`}
             >
-              <div className="flex items-start gap-3 md:gap-4">
+              <div className={`flex items-start gap-3 md:gap-4 ${featuresVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
                   <Award className="text-peach-600" size={20} />
                 </div>
@@ -94,7 +94,7 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 md:gap-4">
+              <div className={`flex items-start gap-3 md:gap-4 ${featuresVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
                   <Heart className="text-peach-600" size={20} />
                 </div>
@@ -109,7 +109,7 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 md:gap-4">
+              <div className={`flex items-start gap-3 md:gap-4 ${featuresVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
                   <Shield className="text-peach-600" size={20} />
                 </div>

@@ -1,12 +1,25 @@
+'use client';
+
 import { AlertTriangle, Droplet, Snowflake, Pill, Phone, Clock } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 export default function EmergencyCare() {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: stepsRef, isVisible: stepsVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: alertRef, isVisible: alertVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.1 });
+  
   return (
     <section id="alivio-imediato" className="py-12 md:py-20 lg:py-24 bg-gradient-to-br from-red-50 to-orange-50">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Título de Urgência */}
-        <div className="text-center mb-8 md:mb-12 space-y-3 md:space-y-4">
+        <div 
+          ref={headerRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-8 md:mb-12 space-y-3 md:space-y-4 ${
+            headerVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           <div className="inline-flex items-center gap-2 bg-red-100 text-red-700 px-4 py-2 rounded-full font-bold text-sm md:text-base border-2 border-red-300 shadow-lg animate-pulse">
             <AlertTriangle size={20} />
             <span>VOCÊ ESTÁ COM DOR AGORA?</span>
@@ -25,9 +38,14 @@ export default function EmergencyCare() {
 
         {/* Grid de Passos */}
         <div className="max-w-5xl mx-auto mb-8 md:mb-12">
-          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+          <div 
+            ref={stepsRef as React.RefObject<HTMLDivElement>}
+            className={`grid md:grid-cols-3 gap-4 md:gap-6 ${
+              stepsVisible ? 'stagger-children' : ''
+            }`}
+          >
             {/* Passo 1 */}
-            <div className="bg-white rounded-2xl p-6 shadow-xl border-2 border-green-200 hover:shadow-2xl transition-all">
+            <div className={`bg-white rounded-2xl p-6 shadow-xl border-2 border-green-200 hover:shadow-2xl transition-all ${stepsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Droplet className="text-green-600" size={32} />
               </div>
@@ -44,7 +62,7 @@ export default function EmergencyCare() {
             </div>
 
             {/* Passo 2 */}
-            <div className="bg-white rounded-2xl p-6 shadow-xl border-2 border-blue-200 hover:shadow-2xl transition-all">
+            <div className={`bg-white rounded-2xl p-6 shadow-xl border-2 border-blue-200 hover:shadow-2xl transition-all ${stepsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Snowflake className="text-blue-600" size={32} />
               </div>
@@ -61,7 +79,7 @@ export default function EmergencyCare() {
             </div>
 
             {/* Passo 3 */}
-            <div className="bg-white rounded-2xl p-6 shadow-xl border-2 border-purple-200 hover:shadow-2xl transition-all">
+            <div className={`bg-white rounded-2xl p-6 shadow-xl border-2 border-purple-200 hover:shadow-2xl transition-all ${stepsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Pill className="text-purple-600" size={32} />
               </div>
@@ -80,7 +98,12 @@ export default function EmergencyCare() {
         </div>
 
         {/* Alertas - O que NÃO fazer */}
-        <div className="max-w-4xl mx-auto mb-8 md:mb-12">
+        <div 
+          ref={alertRef as React.RefObject<HTMLDivElement>}
+          className={`max-w-4xl mx-auto mb-8 md:mb-12 ${
+            alertVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
+          }`}
+        >
           <div className="bg-red-50 border-4 border-red-300 rounded-2xl p-6 md:p-8 shadow-xl">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0">
@@ -119,7 +142,12 @@ export default function EmergencyCare() {
         </div>
 
         {/* CTA de Urgência */}
-        <div className="max-w-2xl mx-auto">
+        <div 
+          ref={ctaRef as React.RefObject<HTMLDivElement>}
+          className={`max-w-2xl mx-auto ${
+            ctaVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
+          }`}
+        >
           <div className="bg-gradient-to-br from-green-600 to-green-700 text-white rounded-2xl md:rounded-3xl p-8 md:p-10 shadow-2xl text-center border-4 border-green-400">
             <div className="flex items-center justify-center gap-3 mb-4">
               <Clock className="text-green-200 animate-pulse" size={32} />

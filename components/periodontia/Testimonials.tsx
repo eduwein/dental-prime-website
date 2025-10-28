@@ -94,7 +94,7 @@ export default function Testimonials() {
 				<div className="container mx-auto px-4 sm:px-6">
 					<div 
 						ref={headerRef as React.RefObject<HTMLDivElement>}
-						className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 transition-all duration-700 ease-out ${
+						className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 ${
 							headerVisible ? 'scroll-visible' : 'scroll-hidden'
 						}`}
 					>
@@ -110,14 +110,14 @@ export default function Testimonials() {
 					<div className="relative">
 						<div 
 							ref={cardsRef as React.RefObject<HTMLDivElement>}
-							className={`grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-6 md:mb-8 stagger-children transition-all duration-700 ease-out ${
-								cardsVisible ? 'scroll-visible' : 'scroll-hidden'
+							className={`grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-6 md:mb-8 ${
+								cardsVisible ? 'stagger-children' : ''
 							}`}
 						>
 							{currentTestimonials.map((testimonial, index) => (
 								<div
 									key={currentIndex * testimonialsPerPage + index}
-									className="bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg border border-white/30"
+									className={`bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg border border-white/30 ${cardsVisible ? 'scroll-visible' : 'scroll-hidden'}`}
 								>
 									<div className="flex gap-1 mb-3 md:mb-4">
 										{[...Array(testimonial.rating)].map((_, i) => (

@@ -46,7 +46,7 @@ export default function Contact() {
       <div className="container mx-auto px-6">
         <div 
           ref={headerRef as React.RefObject<HTMLDivElement>}
-          className={`text-center mb-16 space-y-4 transition-all duration-700 ease-out ${
+          className={`text-center mb-16 space-y-4 ${
             headerVisible ? 'scroll-visible' : 'scroll-hidden'
           }`}
         >
@@ -62,7 +62,7 @@ export default function Contact() {
           {/* Botão Principal WhatsApp */}
           <div 
             ref={ctaRef as React.RefObject<HTMLDivElement>}
-            className={`mb-12 text-center transition-all duration-700 ease-out ${
+            className={`mb-12 text-center ${
               ctaVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
             }`}
           >
@@ -84,12 +84,12 @@ export default function Contact() {
           {/* Cards de Contato */}
           <div 
             ref={cardsRef as React.RefObject<HTMLDivElement>}
-            className={`grid md:grid-cols-2 gap-8 mb-12 stagger-children transition-all duration-700 ease-out ${
-              cardsVisible ? 'scroll-visible' : 'scroll-hidden'
+            className={`grid md:grid-cols-2 gap-8 mb-12 ${
+              cardsVisible ? 'stagger-children' : ''
             }`}
           >
             {/* WhatsApp Card */}
-            <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 shadow-lg border-2 border-green-100">
+            <div className={`bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 shadow-lg border-2 border-green-100 ${cardsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
                 <MessageCircle className="text-green-600" size={32} />
               </div>
@@ -109,7 +109,7 @@ export default function Contact() {
             </div>
 
             {/* Telefone Card */}
-            <div className="bg-gradient-to-br from-peach-50 to-white rounded-2xl p-8 shadow-lg border-2 border-peach-100">
+            <div className={`bg-gradient-to-br from-peach-50 to-white rounded-2xl p-8 shadow-lg border-2 border-peach-100 ${cardsVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="w-16 h-16 rounded-full bg-peach-100 flex items-center justify-center mb-4">
                 <Phone className="text-peach-400" size={32} />
               </div>
@@ -130,12 +130,12 @@ export default function Contact() {
           {/* Informações Adicionais */}
           <div 
             ref={infoRef as React.RefObject<HTMLDivElement>}
-            className={`grid md:grid-cols-2 gap-8 stagger-children transition-all duration-700 ease-out ${
-              infoVisible ? 'scroll-visible' : 'scroll-hidden'
+            className={`grid md:grid-cols-2 gap-8 ${
+              infoVisible ? 'stagger-children' : ''
             }`}
           >
             {/* Horário */}
-            <div className="bg-gradient-to-br from-gray-50 to-peach-50 rounded-2xl p-8 shadow-lg">
+            <div className={`bg-gradient-to-br from-gray-50 to-peach-50 rounded-2xl p-8 shadow-lg ${infoVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-full bg-peach-100 flex items-center justify-center">
                   <Clock className="text-peach-400" size={24} />
@@ -162,7 +162,7 @@ export default function Contact() {
             </div>
 
             {/* Endereço */}
-            <div className="bg-gradient-to-br from-gray-50 to-peach-50 rounded-2xl p-8 shadow-lg">
+            <div className={`bg-gradient-to-br from-gray-50 to-peach-50 rounded-2xl p-8 shadow-lg ${infoVisible ? 'scroll-visible' : 'scroll-hidden'}`}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-full bg-peach-100 flex items-center justify-center">
                   <MapPin className="text-peach-400" size={24} />

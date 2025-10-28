@@ -66,7 +66,7 @@ export default function FAQ() {
         <div className="container mx-auto px-4 sm:px-6">
         <div 
           ref={headerRef as React.RefObject<HTMLDivElement>}
-          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 transition-all duration-700 ease-out ${
+          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 ${
             headerVisible ? 'scroll-visible' : 'scroll-hidden'
           }`}
         >
@@ -80,14 +80,12 @@ export default function FAQ() {
 
         <div 
           ref={faqsRef as React.RefObject<HTMLDivElement>}
-          className={`max-w-3xl mx-auto space-y-3 md:space-y-4 stagger-children transition-all duration-700 ease-out ${
-            faqsVisible ? 'scroll-visible' : 'scroll-hidden'
-          }`}
+          className={`max-w-3xl mx-auto space-y-3 md:space-y-4 ${faqsVisible ? 'stagger-children' : ''}`}
         >
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all border border-white/30"
+              className={`bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl border border-white/30 ${faqsVisible ? 'scroll-visible' : 'scroll-hidden'}`}
             >
               <button
                 onClick={() => toggleFAQ(index)}

@@ -1,5 +1,8 @@
+'use client';
+
 import { Sparkles, Scissors, Smile, Stethoscope, CheckCircle, Shield, Award, AlertCircle, Zap, Activity, Heart } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 const services = [
   {
@@ -25,10 +28,19 @@ const services = [
 ];
 
 export default function Services() {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.1 });
+  
   return (
     <section id="servicos" className="py-12 md:py-20 lg:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
+        <div 
+          ref={headerRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 ${
+            headerVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           <h2 className="text-3xl md:text-4xl font-light text-gray-800">
             Especialistas em Endodontia
           </h2>
@@ -37,11 +49,16 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+        <div 
+          ref={cardsRef as React.RefObject<HTMLDivElement>}
+          className={`grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 ${
+            cardsVisible ? 'stagger-children' : ''
+          }`}
+        >
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-peach-50 rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+              className={`bg-gradient-to-br from-gray-50 to-peach-50 rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 ${cardsVisible ? 'scroll-visible' : 'scroll-hidden'}`}
             >
               <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-gradient-to-br from-peach-200 to-peach-300 flex items-center justify-center mb-4 md:mb-6">
                 <service.icon className="text-gray-900" size={24} />
@@ -56,7 +73,12 @@ export default function Services() {
           ))}
         </div>
 
-        <div className="mt-8 md:mt-12 lg:mt-16 bg-gradient-to-br from-peach-50 to-gray-50 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12 shadow-xl border-2 border-peach-100">
+        <div 
+          ref={ctaRef as React.RefObject<HTMLDivElement>}
+          className={`mt-8 md:mt-12 lg:mt-16 bg-gradient-to-br from-peach-50 to-gray-50 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12 shadow-xl border-2 border-peach-100 ${
+            ctaVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
+          }`}
+        >
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
             <div className="space-y-4 md:space-y-6">
               <div>

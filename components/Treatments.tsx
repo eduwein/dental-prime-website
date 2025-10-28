@@ -234,14 +234,12 @@ const Treatments = () => {
           {/* Cards Grid */}
           <div 
             ref={cardsRef as React.RefObject<HTMLDivElement>}
-            className={`w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12 stagger-children transition-all duration-700 ease-out ${
-              cardsVisible ? 'scroll-visible' : 'scroll-hidden'
-            }`}
+            className={`w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12 ${cardsVisible ? 'stagger-children' : ''}`}
           >
             {getVisibleTreatments().map((treatment, index) => (
               <Card 
                 key={`treatment-${currentIndex}-${index}`}
-                className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 flex flex-col h-full border-2 hover:border-accent bg-gradient-to-br from-white to-gray-50 w-full"
+                className={`group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 flex flex-col h-full border-2 hover:border-accent bg-gradient-to-br from-white to-gray-50 w-full ${cardsVisible ? 'scroll-visible' : 'scroll-hidden'}`}
               >
                 <CardHeader className="pb-3 sm:pb-4 p-4 sm:p-5 md:p-6">
                   <div className="flex items-start justify-between mb-3 sm:mb-4 gap-2">
