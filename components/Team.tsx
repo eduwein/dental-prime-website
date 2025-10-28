@@ -3,8 +3,11 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const Team = () => {
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
   const team = [
     {
       name: "Dr. Eduardo",
@@ -28,9 +31,12 @@ const Team = () => {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden">
+    <section 
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden"
+    >
       <div className="container mx-auto max-w-7xl w-full">
-        <div className="text-center mb-10 sm:mb-12 md:mb-16 animate-fade-in w-full">
+        <div className={`text-center mb-10 sm:mb-12 md:mb-16 w-full scroll-hidden ${isVisible ? 'scroll-visible' : ''}`}>
           <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 px-2 leading-tight">
             Nossa Equipe de Especialistas
           </h2>
@@ -39,7 +45,10 @@ const Team = () => {
           </p>
         </div>
         
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8 max-w-5xl mx-auto mb-8 sm:mb-10 md:mb-12">
+        <div 
+          ref={cardsRef as React.RefObject<HTMLDivElement>}
+          className={`w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8 max-w-5xl mx-auto mb-8 sm:mb-10 md:mb-12 scroll-hidden ${cardsVisible ? 'scroll-visible stagger-children' : ''}`}
+        >
           {team.map((member, index) => (
             <Card 
               key={index}

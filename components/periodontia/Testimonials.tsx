@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Star, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 const testimonials = [
 	{
@@ -72,6 +73,8 @@ export default function Testimonials() {
 	const testimonialsPerPage = 3;
 	const maxIndex = Math.ceil(testimonials.length / testimonialsPerPage) - 1;
 	const googleMapsLink = process.env.NEXT_PUBLIC_GOOGLE_MAPS_LINK || 'https://www.google.com/maps';
+	const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.1 });
+	const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
 
 	const nextSlide = () => {
 		setCurrentIndex((prev) => (prev === maxIndex ? 0 : prev + 1));
@@ -89,7 +92,12 @@ export default function Testimonials() {
 	return (
 		<section id="depoimentos" className="min-h-screen flex flex-col justify-center py-12 md:py-20 lg:py-24" style={{ backgroundColor: '#e3d0c9' }}>
 				<div className="container mx-auto px-4 sm:px-6">
-					<div className="text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4">
+					<div 
+						ref={headerRef as React.RefObject<HTMLDivElement>}
+						className={`text-center mb-8 md:mb-12 lg:mb-16 space-y-2 md:space-y-4 transition-all duration-700 ease-out ${
+							headerVisible ? 'scroll-visible' : 'scroll-hidden'
+						}`}
+					>
 						<h2 className="text-3xl md:text-4xl font-light text-gray-900 drop-shadow-md" style={{ textShadow: '2px 2px 4px rgba(255, 255, 255, 0.8)' }}>
 							O que dizem nossos pacientes
 						</h2>
@@ -100,11 +108,16 @@ export default function Testimonials() {
 
 					{/* Carousel */}
 					<div className="relative">
-						<div className="grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-6 md:mb-8">
+						<div 
+							ref={cardsRef as React.RefObject<HTMLDivElement>}
+							className={`grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-6 md:mb-8 stagger-children transition-all duration-700 ease-out ${
+								cardsVisible ? 'scroll-visible' : 'scroll-hidden'
+							}`}
+						>
 							{currentTestimonials.map((testimonial, index) => (
 								<div
 									key={currentIndex * testimonialsPerPage + index}
-									className="bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg border border-white/30 animate-fade-in"
+									className="bg-white/95 backdrop-blur-sm rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg border border-white/30"
 								>
 									<div className="flex gap-1 mb-3 md:mb-4">
 										{[...Array(testimonial.rating)].map((_, i) => (

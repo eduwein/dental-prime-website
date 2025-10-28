@@ -5,9 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: carouselRef, isVisible: carouselVisible } = useScrollAnimation({ threshold: 0.1 });
 
   const testimonials = [
     {
@@ -94,10 +97,13 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden">
+    <section 
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gray-50 overflow-hidden"
+    >
       <div className="container mx-auto max-w-7xl w-full">
         {/* Header */}
-        <div className="text-center mb-8 sm:mb-10 md:mb-12 w-full">
+        <div className={`text-center mb-8 sm:mb-10 md:mb-12 w-full scroll-hidden ${isVisible ? 'scroll-visible' : ''}`}>
           <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 flex-wrap justify-center">
             <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex-shrink-0" viewBox="0 0 24 24" fill="none">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -123,7 +129,12 @@ const Testimonials = () => {
         </div>
         
         {/* Carousel */}
-        <div className="relative max-w-6xl mx-auto mb-8 sm:mb-10 md:mb-12 w-full px-2 sm:px-0">
+        <div 
+          ref={carouselRef as React.RefObject<HTMLDivElement>}
+          className={`relative max-w-6xl mx-auto mb-8 sm:mb-10 md:mb-12 w-full px-2 sm:px-0 transition-all duration-700 ease-out ${
+            carouselVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           <div className="flex items-center justify-center gap-3 sm:gap-4 md:gap-6 w-full">
             {/* Previous card (mobile hidden) */}
             <div className="hidden md:block flex-shrink-0 w-56 lg:w-64 opacity-50 scale-90 transition-all duration-300">

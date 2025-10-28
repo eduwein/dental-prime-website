@@ -3,8 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Clock, Phone, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const Location = () => {
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
   const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || '5130374226';
   const clinicName = process.env.NEXT_PUBLIC_CLINIC_NAME || 'Dental Prime';
@@ -31,7 +34,12 @@ const Location = () => {
   return (
     <section id="localizacao" className="py-8 sm:py-12 md:py-16 lg:py-20 px-3 sm:px-4 bg-gray-50 w-full overflow-hidden">
       <div className="container mx-auto w-full max-w-7xl">
-        <div className="text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16 animate-fade-in w-full px-2">
+        <div 
+          ref={sectionRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-6 sm:mb-8 md:mb-12 lg:mb-16 w-full px-2 transition-all duration-700 ease-out ${
+            isVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-2 sm:mb-3 md:mb-4 leading-tight">
             Onde Estamos
           </h2>
@@ -58,9 +66,14 @@ const Location = () => {
           </div>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 w-full">
+        <div 
+          ref={cardsRef as React.RefObject<HTMLDivElement>}
+          className={`grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 w-full transition-all duration-700 ease-out ${
+            cardsVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           {/* Coluna Esquerda - Informações de Contato */}
-          <div className="space-y-3 sm:space-y-4 animate-slide-in-right w-full">
+          <div className="space-y-3 sm:space-y-4 w-full">
             <div className="bg-primary rounded-lg sm:rounded-xl md:rounded-2xl p-4 sm:p-5 md:p-6 lg:p-8 text-primary-foreground w-full">
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-4 md:mb-6 leading-tight">
                 Estamos Prontos para Atender Você!
@@ -166,7 +179,7 @@ const Location = () => {
           </div>
           
           {/* Coluna Direita - Google Maps */}
-          <div className="h-[350px] sm:h-[400px] md:h-[500px] lg:h-full min-h-[350px] animate-fade-in w-full">
+          <div className="h-[350px] sm:h-[400px] md:h-[500px] lg:h-full min-h-[350px] w-full">
             <div className="w-full h-full rounded-lg sm:rounded-xl md:rounded-2xl overflow-hidden shadow-strong">
               <iframe 
                 src={mapEmbedUrl}

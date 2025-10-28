@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { 
   Smile, 
   Sparkles, 
@@ -27,6 +28,8 @@ import {
 const Treatments = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
 
   // Detectar se é mobile
   useEffect(() => {
@@ -206,10 +209,14 @@ const Treatments = () => {
   };
 
   return (
-    <section id="tratamentos" className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-gray-50 overflow-hidden">
+    <section 
+      id="tratamentos" 
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-gray-50 overflow-hidden"
+    >
       <div className="container mx-auto max-w-7xl w-full">
         {/* Header */}
-        <div className="text-center mb-12 sm:mb-16 md:mb-20 animate-fade-in w-full">
+        <div className={`text-center mb-12 sm:mb-16 md:mb-20 w-full scroll-hidden ${isVisible ? 'scroll-visible' : ''}`}>
           <Badge variant="secondary" className="mb-3 sm:mb-4 text-xs sm:text-sm md:text-base px-3 sm:px-4 py-0.5 sm:py-1">
             Tratamentos Especializados
           </Badge>
@@ -225,7 +232,12 @@ const Treatments = () => {
         {/* Carrossel Container */}
         <div className="relative w-full">
           {/* Cards Grid */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12">
+          <div 
+            ref={cardsRef as React.RefObject<HTMLDivElement>}
+            className={`w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12 stagger-children transition-all duration-700 ease-out ${
+              cardsVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             {getVisibleTreatments().map((treatment, index) => (
               <Card 
                 key={`treatment-${currentIndex}-${index}`}

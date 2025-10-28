@@ -1,15 +1,15 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const FAQ = () => {
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: accordionRef, isVisible: accordionVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.1 });
   const faqs = [
     {
       question: "Como escolher uma boa clínica odontológica?",
@@ -45,9 +45,12 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-12 sm:py-16 md:py-20 px-4 bg-gray-50 w-full overflow-hidden">
+    <section 
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      className="py-12 sm:py-16 md:py-20 px-4 bg-gray-50 w-full overflow-hidden"
+    >
       <div className="container mx-auto max-w-4xl w-full">
-        <div className="text-center mb-8 sm:mb-12 md:mb-16 animate-fade-in w-full">
+        <div className={`text-center mb-8 sm:mb-12 md:mb-16 w-full scroll-hidden ${isVisible ? 'scroll-visible' : ''}`}>
           <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-bold text-primary mb-3 sm:mb-4 leading-tight">
             Dúvidas Frequentes
           </h2>
@@ -56,13 +59,19 @@ const FAQ = () => {
           </p>
         </div>
         
-        <Accordion type="single" collapsible className="space-y-3 sm:space-y-4 mb-8 sm:mb-10 md:mb-12 w-full">
+        <Accordion 
+          ref={accordionRef as React.RefObject<HTMLDivElement>}
+          type="single" 
+          collapsible 
+          className={`space-y-3 sm:space-y-4 mb-8 sm:mb-10 md:mb-12 w-full stagger-children transition-all duration-700 ease-out ${
+            accordionVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           {faqs.map((faq, index) => (
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="border border-border rounded-lg px-3 sm:px-4 md:px-6 animate-scale-in w-full"
-              style={{ animationDelay: `${index * 0.05}s` }}
+              className="border border-border rounded-lg px-3 sm:px-4 md:px-6 w-full"
             >
               <AccordionTrigger className="text-left font-semibold text-foreground hover:text-secondary transition-colors text-sm sm:text-base py-3 sm:py-4">
                 {faq.question}
@@ -74,7 +83,12 @@ const FAQ = () => {
           ))}
         </Accordion>
         
-        <div className="text-center bg-muted rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 animate-fade-in w-full">
+        <div 
+          ref={ctaRef as React.RefObject<HTMLDivElement>}
+          className={`text-center bg-muted rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 w-full transition-all duration-700 ease-out ${
+            ctaVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
+          }`}
+        >
           <p className="text-lg sm:text-xl font-bold text-foreground mb-3 sm:mb-4 leading-tight">
             Não encontrou sua resposta?
           </p>

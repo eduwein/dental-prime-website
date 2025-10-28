@@ -1,8 +1,13 @@
 'use client';
 
 import { Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 export default function Contact() {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: infoRef, isVisible: infoVisible } = useScrollAnimation({ threshold: 0.1 });
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5511999999999';
   const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || '1133334444';
   const clinicName = process.env.NEXT_PUBLIC_CLINIC_NAME || 'Dra Vanessa';
@@ -39,7 +44,12 @@ export default function Contact() {
   return (
     <section id="contato" className="py-24 bg-white">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16 space-y-4">
+        <div 
+          ref={headerRef as React.RefObject<HTMLDivElement>}
+          className={`text-center mb-16 space-y-4 transition-all duration-700 ease-out ${
+            headerVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           <h2 className="text-4xl font-light text-gray-800">
             Agende sua Avaliação
           </h2>
@@ -50,7 +60,12 @@ export default function Contact() {
 
         <div className="max-w-4xl mx-auto">
           {/* Botão Principal WhatsApp */}
-          <div className="mb-12 text-center">
+          <div 
+            ref={ctaRef as React.RefObject<HTMLDivElement>}
+            className={`mb-12 text-center transition-all duration-700 ease-out ${
+              ctaVisible ? 'scroll-visible scroll-scale' : 'scroll-hidden'
+            }`}
+          >
             <button
               onClick={handleWhatsAppClick}
               className="group inline-flex items-center gap-3 bg-gradient-to-r from-green-500 to-green-600 text-white px-10 py-5 rounded-full hover:from-green-600 hover:to-green-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
@@ -67,7 +82,12 @@ export default function Contact() {
           </div>
 
           {/* Cards de Contato */}
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div 
+            ref={cardsRef as React.RefObject<HTMLDivElement>}
+            className={`grid md:grid-cols-2 gap-8 mb-12 stagger-children transition-all duration-700 ease-out ${
+              cardsVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             {/* WhatsApp Card */}
             <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 shadow-lg border-2 border-green-100">
               <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
@@ -108,7 +128,12 @@ export default function Contact() {
           </div>
 
           {/* Informações Adicionais */}
-          <div className="grid md:grid-cols-2 gap-8">
+          <div 
+            ref={infoRef as React.RefObject<HTMLDivElement>}
+            className={`grid md:grid-cols-2 gap-8 stagger-children transition-all duration-700 ease-out ${
+              infoVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             {/* Horário */}
             <div className="bg-gradient-to-br from-gray-50 to-peach-50 rounded-2xl p-8 shadow-lg">
               <div className="flex items-center gap-3 mb-4">

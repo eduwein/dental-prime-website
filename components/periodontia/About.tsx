@@ -1,16 +1,27 @@
+'use client';
+
 import { Award, Heart, Shield } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 export default function About() {
   const cro = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_CRO || 'CRO-RS 16159';
   const doctorName = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_NAME || 'Dra Vanessa';
   const doctorTitle = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_TITLE || 'Especialista em Periodontia';
+  const { ref: imageRef, isVisible: imageVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: featuresRef, isVisible: featuresVisible } = useScrollAnimation({ threshold: 0.1 });
   
   return (
     <section id="sobre" className="py-12 md:py-20 lg:py-24" style={{ backgroundColor: '#e3d0c9' }}>
         <div className="container mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
-          <div className="relative order-1 md:order-none">
+          <div 
+            ref={imageRef as React.RefObject<HTMLDivElement>}
+            className={`relative order-1 md:order-none transition-all duration-700 ease-out ${
+              imageVisible ? 'scroll-visible scroll-slide-left' : 'scroll-hidden'
+            }`}
+          >
             <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl">
               <img
                 src="/periodontia/Vanessa3.jpg"
@@ -21,7 +32,12 @@ export default function About() {
             <div className="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-8 w-48 h-48 md:w-64 md:h-64 bg-white/10 rounded-full -z-10"></div>
           </div>
 
-          <div className="space-y-6 md:space-y-8 order-2 md:order-none">
+          <div 
+            ref={contentRef as React.RefObject<HTMLDivElement>}
+            className={`space-y-6 md:space-y-8 order-2 md:order-none transition-all duration-700 ease-out ${
+              contentVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             <div className="space-y-3 md:space-y-4">
               {/* Logo */}
               <div className="mb-4 md:mb-6">
@@ -57,7 +73,12 @@ export default function About() {
               </p>
             </div>
 
-            <div className="space-y-3 md:space-y-4">
+            <div 
+              ref={featuresRef as React.RefObject<HTMLDivElement>}
+              className={`space-y-3 md:space-y-4 stagger-children transition-all duration-700 ease-out ${
+                featuresVisible ? 'scroll-visible' : 'scroll-hidden'
+              }`}
+            >
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 flex items-center justify-center flex-shrink-0 shadow-lg">
                   <Award className="text-peach-600" size={20} />

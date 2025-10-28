@@ -4,10 +4,13 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Camera, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const Gallery = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation({ threshold: 0.1 });
 
   const images = [
     {
@@ -83,7 +86,12 @@ const Gallery = () => {
         
         {/* Content overlay */}
         <div className="relative z-10 h-full flex flex-col items-center justify-center gap-6 px-4 w-full max-w-full">
-          <div className="text-center text-white max-w-3xl w-full">
+          <div 
+            ref={sectionRef as React.RefObject<HTMLDivElement>}
+            className={`text-center text-white max-w-3xl w-full transition-all duration-700 ease-out ${
+              isVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold drop-shadow-2xl mb-4">
               Nosso Consultório
             </h2>
@@ -93,7 +101,12 @@ const Gallery = () => {
           </div>
           
           {/* Thumbnails Grid */}
-          <div className="grid grid-cols-2 gap-1.5 md:gap-4 w-40 md:w-full md:max-w-4xl md:grid-cols-4">
+          <div 
+            ref={gridRef as React.RefObject<HTMLDivElement>}
+            className={`grid grid-cols-2 gap-1.5 md:gap-4 w-40 md:w-full md:max-w-4xl md:grid-cols-4 stagger-children transition-all duration-700 ease-out ${
+              gridVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             {images.map((image, index) => (
               <button
                 key={index}

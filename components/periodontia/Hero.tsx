@@ -2,9 +2,12 @@
 
 import WhatsAppCTA from './WhatsAppCTA';
 import { Award, Shield, Clock, CheckCircle2 } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
 export default function Hero() {
   const cro = process.env.NEXT_PUBLIC_DOCTOR_VANESSA_CRO || 'CRO-RS 16159';
+  const { ref: contentRef, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  const { ref: statsRef, isVisible: statsVisible } = useScrollAnimation({ threshold: 0.1 });
   
   return (
     <section
@@ -22,7 +25,12 @@ export default function Hero() {
       <div className="absolute bottom-20 left-10 w-64 h-64 md:w-96 md:h-96 bg-gray-100 rounded-full opacity-30 blur-3xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-30 py-8 md:py-4">
-        <div className="max-w-4xl w-full text-left">
+        <div 
+          ref={contentRef as React.RefObject<HTMLDivElement>}
+          className={`max-w-4xl w-full text-left transition-all duration-700 ease-out ${
+            isVisible ? 'scroll-visible' : 'scroll-hidden'
+          }`}
+        >
           {/* Badge */}
           <div className="flex justify-start mb-3 md:mb-4 lg:mb-5">
             <div className="inline-flex items-center gap-1.5 md:gap-2 bg-white backdrop-blur-sm px-2.5 py-1.5 md:px-3 rounded-full shadow-xl border border-gray-200">
@@ -62,7 +70,12 @@ export default function Hero() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl">
+          <div 
+            ref={statsRef as React.RefObject<HTMLDivElement>}
+            className={`grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 lg:gap-4 max-w-3xl stagger-children transition-all duration-700 ease-out ${
+              statsVisible ? 'scroll-visible' : 'scroll-hidden'
+            }`}
+          >
             <div className="bg-white/95 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 md:p-4 border border-gray-200 shadow-lg">
               <div className="flex items-center justify-center gap-1 md:gap-1.5 mb-0.5 md:mb-1">
                 <Clock className="text-peach-500" size={14} />
