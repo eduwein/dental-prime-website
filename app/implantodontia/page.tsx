@@ -2,6 +2,7 @@ import Navbar from '@/components/implantodontia/Navbar';
 import Hero from '@/components/implantodontia/Hero';
 import About from '@/components/implantodontia/About';
 import Services from '@/components/implantodontia/Services';
+import Gallery from '@/components/implantodontia/Gallery';
 import Testimonials from '@/components/implantodontia/Testimonials';
 import Office from '@/components/implantodontia/Office';
 import FAQ from '@/components/implantodontia/FAQ';
@@ -46,6 +47,7 @@ export default function ImplantodontiaPage() {
       <Hero />
       <About />
       <Services />
+      <Gallery />
       <Testimonials />
       <Office />
       <FAQ />
