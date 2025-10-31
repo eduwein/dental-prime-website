@@ -232,22 +232,22 @@ const ClinicSection = () => {
           </div>
 
           {/* Contact CTA */}
-          <div className={`bg-white/80 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-xl border border-gray-100 hover:border-[#29ABE0]/30 transition-all duration-1000 transform hover:-translate-y-2 ${
+          <div className={`bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-12 shadow-xl border border-gray-100 hover:border-[#29ABE0]/30 transition-all duration-1000 transform hover:-translate-y-2 ${
             isVisible 
               ? 'opacity-100 translate-y-0' 
               : 'opacity-0 translate-y-8'
           }`} style={{ transitionDelay: '2000ms' }}>
             <div className="text-center max-w-2xl mx-auto">
-              <h3 className="text-2xl lg:text-3xl font-bold text-gray-800 mb-4">
+              <h3 className="text-2xl sm:text-3xl lg:text-3xl font-bold text-gray-800 mb-4">
                 Visite Nossa Clínica
               </h3>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-8 leading-relaxed px-4 sm:px-0">
                 Agende uma visita e conheça pessoalmente nosso ambiente moderno e nossa equipe especializada em Invisalign.
               </p>
               
-              <div className="space-y-6 mb-8">
-                <div className="flex items-center justify-center space-x-6">
-                  <div className="flex items-center space-x-3">
+              <div className="space-y-4 sm:space-y-6 mb-8">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-center gap-4 sm:gap-6">
+                  <div className="flex items-start sm:items-center space-x-3 w-full sm:w-auto">
                     <div className="w-10 h-10 bg-gradient-to-br from-[#29ABE0] to-[#115DA8] rounded-lg flex items-center justify-center flex-shrink-0">
                       <MapPin className="w-5 h-5 text-white" />
                     </div>
@@ -257,7 +257,7 @@ const ClinicSection = () => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center space-x-3">
+                  <div className="flex items-start sm:items-center space-x-3 w-full sm:w-auto">
                     <div className="w-10 h-10 bg-gradient-to-br from-[#29ABE0] to-[#115DA8] rounded-lg flex items-center justify-center flex-shrink-0">
                       <Clock className="w-5 h-5 text-white" />
                     </div>
@@ -271,7 +271,7 @@ const ClinicSection = () => {
 
               <button
                 onClick={handleWhatsAppClick}
-                className="relative bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#1DB954] hover:to-[#0F7B6C] text-white font-bold px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:shadow-[#25D366]/40 transition-all duration-300 group transform hover:scale-105 hover:-translate-y-1 border border-[#25D366]/20 hover:border-[#25D366]/40 overflow-hidden w-full max-w-xs mx-auto"
+                className="relative bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#1DB954] hover:to-[#0F7B6C] text-white font-bold px-6 sm:px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:shadow-[#25D366]/40 transition-all duration-300 group transform hover:scale-105 hover:-translate-y-1 border border-[#25D366]/20 hover:border-[#25D366]/40 overflow-hidden w-full sm:w-auto sm:max-w-xs mx-auto"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
                 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import WhatsAppCTA from './WhatsAppCTA';
 
@@ -8,6 +8,8 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +41,24 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        isMobileMenuOpen &&
+        mobileMenuRef.current &&
+        menuButtonRef.current &&
+        !mobileMenuRef.current.contains(event.target as Node) &&
+        !menuButtonRef.current.contains(event.target as Node)
+      ) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isMobileMenuOpen]);
 
   const scrollToSection = (id: string) => {
     if (id === 'inicio') {
@@ -168,6 +188,7 @@ export default function Navbar() {
           </div>
 
           <button
+            ref={menuButtonRef}
             className={`md:hidden transition-colors ${
               isScrolled ? 'text-gray-800' : 'text-gray-800'
             }`}
@@ -178,7 +199,7 @@ export default function Navbar() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-6 pb-4 space-y-4 animate-fade-in">
+          <div ref={mobileMenuRef} className="md:hidden mt-6 pb-4 space-y-4 animate-fade-in">
             <button
               onClick={() => scrollToSection('inicio')}
               className={`block w-full text-left transition-colors py-2 ${

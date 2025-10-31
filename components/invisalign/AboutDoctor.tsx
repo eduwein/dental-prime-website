@@ -125,7 +125,7 @@ const AboutDoctor = () => {
                   <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-[#29ABE0] to-[#115DA8] rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg">
                     <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                   </div>
-                  <div>
+                  <div className="text-left">
                     <div className="font-bold text-gray-800 text-base sm:text-lg group-hover:text-[#115DA8] transition-colors duration-300">Ortodontia Especializada</div>
                     <div className="text-gray-600 text-sm leading-relaxed">Especialista em Ortodontia.</div>
                   </div>
@@ -141,7 +141,7 @@ const AboutDoctor = () => {
                   <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-[#115DA8] to-[#29ABE0] rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg">
                     <Award className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                   </div>
-                  <div>
+                  <div className="text-left">
                     <div className="font-bold text-gray-800 text-base sm:text-lg group-hover:text-[#29ABE0] transition-colors duration-300">Invisalign Doctor</div>
                     <div className="text-gray-600 text-sm leading-relaxed">Certificação avançada em alinhadores invisíveis • Excelência comprovada.</div>
                   </div>
@@ -157,7 +157,7 @@ const AboutDoctor = () => {
                   <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-[#29ABE0] to-[#115DA8] rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg">
                     <Users className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                   </div>
-                  <div>
+                  <div className="text-left">
                     <div className="font-bold text-gray-800 text-base sm:text-lg group-hover:text-[#115DA8] transition-colors duration-300">Resultados Excepcionais</div>
                     <div className="text-gray-600 text-sm leading-relaxed">Casos complexos resolvidos • Referência no Vale do Sinos.</div>
                   </div>

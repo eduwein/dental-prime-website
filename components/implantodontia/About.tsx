@@ -28,7 +28,6 @@ export default function About() {
                 className="w-full h-full object-cover aspect-square"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-8 w-48 h-48 md:w-64 md:h-64 bg-[#2e679a]/10 rounded-full -z-10"></div>
           </div>
 
           <div 
